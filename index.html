@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Rule — Oct 10, 2026 → Oct 10, 2028</title>
+<title>The Rule — Oct 20, 2026 → Oct 20, 2028</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -271,7 +271,7 @@
 <div class="wrap">
 
   <header class="top">
-    <span class="eyebrow">The Rule &nbsp;·&nbsp; Oct 10, 2026 → Oct 10, 2028</span>
+    <span class="eyebrow">The Rule &nbsp;·&nbsp; Oct 20, 2026 → Oct 20, 2028</span>
     <h1 class="title">Ministry, money, and the work — in one place.</h1>
     <div class="subtitle">Not a document you'll rebuild for the sixth time. A dashboard you check.</div>
     <div class="cdown-row" id="cdownRow">
@@ -279,7 +279,7 @@
       <div class="cdown-unit"><span class="cdown-n" id="cd-h">—</span><span class="cdown-u">Hrs</span></div>
       <div class="cdown-unit"><span class="cdown-n" id="cd-m">—</span><span class="cdown-u">Min</span></div>
       <div class="cdown-unit"><span class="cdown-n" id="cd-s">—</span><span class="cdown-u">Sec</span></div>
-      <div class="cdown-label">until Oct 10, 2028</div>
+      <div class="cdown-label">until Oct 20, 2028</div>
     </div>
   </header>
 
@@ -370,6 +370,20 @@
       <div class="fact-row"><span class="k">Last 7 days</span><span class="v" id="leetWeek">—</span></div>
       <div class="fact-row"><span class="k">Total solved</span><span class="v" id="leetTotal">—</span></div>
       <div class="log-list" id="leetLogList"></div>
+    </div>
+
+    <div class="panel">
+      <h2>French</h2>
+      <div class="desc">10 minutes a day, every day — stack it into idle time. Log minutes as you do them; the streak counts consecutive days with 10+ minutes.</div>
+      <div class="income-form">
+        <input type="number" id="frenchMin" placeholder="Minutes" min="1" step="1" style="width:100px;">
+        <button class="btn" id="addFrenchBtn">Add to today</button>
+        <span style="font-size:13px;color:var(--text-dim);">Level:</span>
+        <select id="frenchLevel"></select>
+      </div>
+      <div class="fact-row" style="margin-top:10px;"><span class="k">Current streak</span><span class="v" id="frenchStreak">—</span></div>
+      <div class="fact-row"><span class="k">Last 7 days</span><span class="v" id="frenchWeek">—</span></div>
+      <div class="log-list" id="frenchLogList"></div>
     </div>
 
     <div class="panel">
@@ -592,6 +606,28 @@
         <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);">2–3 practice sessions/week until comfortable with traffic, not just the empty lot</li>
         <li style="padding:8px 0;font-size:13.5px;color:var(--text-dim);">Book the test once your instructor confirms readiness, not on a fixed date regardless</li>
       </ul>
+    </div>
+
+    <div class="panel">
+      <h2>Masters programme</h2>
+      <div class="desc">Part-time and online, alongside everything else. Fill in the details, then add assignment and exam dates so they never sneak up.</div>
+      <div class="income-form" style="margin-top:0;">
+        <input type="text" id="mastersName" placeholder="Programme / university" style="flex:1;min-width:180px;">
+        <input type="text" id="mastersStart" placeholder="Starts, e.g. Jan 2027" style="width:160px;">
+        <input type="number" id="mastersHours" placeholder="Hours/week" step="0.5" style="width:120px;">
+        <button class="btn small" id="saveMastersBtn">Save</button>
+      </div>
+      <div class="facts" style="margin-top:12px;">
+        <div class="fact-row"><span class="k">Programme</span><span class="v" id="mastersNameShown">—</span></div>
+        <div class="fact-row"><span class="k">Starts</span><span class="v" id="mastersStartShown">—</span></div>
+        <div class="fact-row"><span class="k">Study time</span><span class="v" id="mastersHoursShown">—</span></div>
+      </div>
+      <div class="income-form">
+        <input type="text" id="mastersDeadlineTitle" placeholder="Assignment / exam" style="flex:1;min-width:140px;">
+        <input type="date" id="mastersDeadlineDate" style="background:var(--panel2);border:1px solid var(--border);color:var(--text);font-family:'Inter',sans-serif;font-size:13px;padding:7px 10px;border-radius:6px;color-scheme:dark;">
+        <button class="btn small" id="addMastersDeadlineBtn">Add</button>
+      </div>
+      <div class="log-list" id="mastersDeadlineList"></div>
     </div>
 
     <div class="panel">
@@ -958,7 +994,7 @@ const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Satur
 const DAYS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 // ---- Picked from the engineer.log stack plan ----
-const PLAN_START = new Date(2026, 9, 10); // Oct 10, 2026 = week 1
+const PLAN_START = new Date(2026, 9, 20); // Oct 20, 2026 = week 1
 const THEORY_ROT = {Mon:'Computer Science', Tue:'Mathematics', Wed:'Software Engineering', Thu:'Computer Science', Fri:'Mathematics', Sat:'Software Engineering', Sun:'Review'};
 const STACK_PHASES = [
   {tag:'Wk 1–3', from:1, to:3, title:'Python fundamentals',
@@ -998,7 +1034,7 @@ const STACK_PHASES = [
    build:"HTTP server, shell and memory allocator in C; a distributed job-processing system; start open source.",
    res:[['Operating Systems: Three Easy Pieces','https://pages.cs.wisc.edu/~remzi/OSTEP/'],['Beej\'s Guide to Network Programming','https://beej.us/guide/bgnet/']]},
 ];
-const STORE_KEYS = ['third-fast-day','fast-start-v3','vigil-day','evangelism-days','debt-target-v2','income-log','save-rate','checklist-state','sleep-log','acc-name','acc-week-checked','client-pipeline','app-log','book-log','cs-book-log','milestone-state','leet-log','code-log','habit-state','loan-log','apt-target','apt-log','body-log'];
+const STORE_KEYS = ['third-fast-day','fast-start-v3','vigil-day','evangelism-days','debt-target-v2','income-log','save-rate','checklist-state','sleep-log','acc-name','acc-week-checked','client-pipeline','app-log','book-log','cs-book-log','milestone-state','leet-log','code-log','habit-state','loan-log','apt-target','apt-log','body-log','french-log','french-level','masters-info','masters-deadlines'];
 
 // ---- Tabs ----
 document.querySelectorAll('#tabs button').forEach(btn=>{
@@ -1052,6 +1088,10 @@ let loanLog = [];
 let aptTarget = 0;
 let aptLog = [];
 let bodyLog = [];
+let frenchLog = {};
+let frenchLevel = 'A1';
+let mastersInfo = {name:'', start:'', hours:''};
+let mastersDeadlines = [];
 
 const CHECKLIST_ITEMS = [
   {id:'retainer', text:'Pushed retainer conversion with at least 1 client this week'},
@@ -1130,6 +1170,10 @@ async function loadState(){
   aptTarget = await getStore('apt-target', 0);
   aptLog = await getStore('apt-log', []);
   bodyLog = await getStore('body-log', []);
+  frenchLog = await getStore('french-log', {});
+  frenchLevel = await getStore('french-level', 'A1');
+  mastersInfo = await getStore('masters-info', {name:'', start:'', hours:''});
+  mastersDeadlines = await getStore('masters-deadlines', []);
 }
 
 // ---- Today tab ----
@@ -1243,7 +1287,7 @@ function renderToday(){
 
 function renderGoals(){
   const now = new Date();
-  const jobDeadline = new Date(2027, 9, 10); // 12 months from Oct 10 2026
+  const jobDeadline = new Date(2027, 9, 20); // 12 months from Oct 20 2026
   const msDay = 1000*60*60*24;
   const jobDays = Math.ceil((jobDeadline - now)/msDay);
   document.getElementById('jobTargetDate').textContent = jobDeadline.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
@@ -1619,12 +1663,14 @@ const HABITS = [
   {id:'coding', text:'4h coding', short:'4h code', auto:true},
   {id:'leetcode', text:'LeetCode', short:'LeetCode', auto:true},
   {id:'secsmaths', text:'SE / CS / Maths 1h', short:'SE/CS/Maths'},
+  {id:'french', text:'French 10 min', short:'French', auto:true},
   {id:'audio', text:'3 audio teachings', short:'Audio x3'},
   {id:'fast', text:'Fast kept (18h)', short:'Fast', fastOnly:true},
 ];
 function habitDone(id, key){
   if(id === 'coding') return Number(codeLog[key]||0) >= 4;
   if(id === 'leetcode') return Number(leetLog[key]||0) >= 1;
+  if(id === 'french') return Number(frenchLog[key]||0) >= 10;
   return !!(habitState[key] && habitState[key][id]);
 }
 function renderHabits(){
@@ -1963,6 +2009,116 @@ document.getElementById('showBackupBtn').addEventListener('click', async ()=>{
 });
 document.getElementById('restoreBackupBtn').addEventListener('click', restoreBackup);
 
+// ---- French ----
+function frenchStreak(){
+  const cur = new Date();
+  cur.setHours(0,0,0,0);
+  if(!(Number(frenchLog[iso(cur)]||0) >= 10)) cur.setDate(cur.getDate()-1);
+  let n = 0;
+  while(Number(frenchLog[iso(cur)]||0) >= 10){ n++; cur.setDate(cur.getDate()-1); }
+  return n;
+}
+function setupFrenchLevel(){
+  const sel = document.getElementById('frenchLevel');
+  sel.innerHTML = '';
+  ['A1','A2','B1','B2','C1'].forEach(l=>{
+    const o = document.createElement('option');
+    o.value = l; o.textContent = l;
+    if(l === frenchLevel) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', async ()=>{
+    frenchLevel = sel.value;
+    await setStore('french-level', frenchLevel);
+  });
+}
+function renderFrench(){
+  const st = frenchStreak();
+  document.getElementById('frenchStreak').textContent = st + (st === 1 ? ' day' : ' days');
+  document.getElementById('frenchWeek').textContent = sumLast(frenchLog,7) + ' / 70 min';
+  const logEl = document.getElementById('frenchLogList');
+  logEl.innerHTML = '';
+  lastDays(14).forEach(k=>{
+    if(!frenchLog[k]) return;
+    const row = document.createElement('div');
+    row.className = 'log-item';
+    row.innerHTML = `<span>${fmtDay(k)}</span><span ${MONO}>${frenchLog[k]} min <span ${DEL} data-key="${k}" class="delFrenchBtn">✕</span></span>`;
+    logEl.appendChild(row);
+  });
+  logEl.querySelectorAll('.delFrenchBtn').forEach(b=>{
+    b.addEventListener('click', async (e)=>{
+      delete frenchLog[e.target.dataset.key];
+      await setStore('french-log', frenchLog);
+      renderFrench();
+      renderHabits();
+    });
+  });
+}
+document.getElementById('addFrenchBtn').addEventListener('click', async ()=>{
+  const n = parseInt(document.getElementById('frenchMin').value);
+  if(!(n > 0)) return;
+  const key = iso(new Date());
+  frenchLog[key] = Number(frenchLog[key]||0) + n;
+  await setStore('french-log', frenchLog);
+  document.getElementById('frenchMin').value = '';
+  renderFrench();
+  renderHabits();
+});
+
+// ---- Masters programme ----
+function fillMastersInputs(){
+  document.getElementById('mastersName').value = mastersInfo.name || '';
+  document.getElementById('mastersStart').value = mastersInfo.start || '';
+  document.getElementById('mastersHours').value = mastersInfo.hours || '';
+}
+function renderMasters(){
+  document.getElementById('mastersNameShown').textContent = mastersInfo.name || '—';
+  document.getElementById('mastersStartShown').textContent = mastersInfo.start || '—';
+  document.getElementById('mastersHoursShown').textContent = mastersInfo.hours ? (mastersInfo.hours + 'h / week') : '—';
+  const logEl = document.getElementById('mastersDeadlineList');
+  logEl.innerHTML = '';
+  const t = new Date();
+  const todayStart = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  mastersDeadlines
+    .map((d, idx)=>({d, idx}))
+    .sort((a,b)=>a.d.date.localeCompare(b.d.date))
+    .forEach(({d, idx})=>{
+      const days = Math.round((new Date(d.date + 'T00:00:00') - todayStart) / (1000*60*60*24));
+      let when = days === 0 ? 'today' : (days > 0 ? 'in ' + days + ' day' + (days === 1 ? '' : 's') : Math.abs(days) + ' day' + (Math.abs(days) === 1 ? '' : 's') + ' ago');
+      const color = (days >= 0 && days <= 7) ? 'var(--gold)' : (days < 0 ? 'var(--text-dimmer)' : 'var(--text-dim)');
+      const row = document.createElement('div');
+      row.className = 'log-item';
+      row.innerHTML = `<span>${d.title}</span><span ${MONO}><span style="color:${color};">${fmtDay(d.date)} · ${when}</span> <span ${DEL} data-idx="${idx}" class="delDeadlineBtn">✕</span></span>`;
+      logEl.appendChild(row);
+    });
+  logEl.querySelectorAll('.delDeadlineBtn').forEach(b=>{
+    b.addEventListener('click', async (e)=>{
+      mastersDeadlines.splice(parseInt(e.target.dataset.idx),1);
+      await setStore('masters-deadlines', mastersDeadlines);
+      renderMasters();
+    });
+  });
+}
+document.getElementById('saveMastersBtn').addEventListener('click', async ()=>{
+  mastersInfo = {
+    name: document.getElementById('mastersName').value.trim(),
+    start: document.getElementById('mastersStart').value.trim(),
+    hours: document.getElementById('mastersHours').value
+  };
+  await setStore('masters-info', mastersInfo);
+  renderMasters();
+});
+document.getElementById('addMastersDeadlineBtn').addEventListener('click', async ()=>{
+  const title = document.getElementById('mastersDeadlineTitle').value.trim();
+  const date = document.getElementById('mastersDeadlineDate').value;
+  if(!title || !date) return;
+  mastersDeadlines.push({title, date});
+  await setStore('masters-deadlines', mastersDeadlines);
+  document.getElementById('mastersDeadlineTitle').value = '';
+  document.getElementById('mastersDeadlineDate').value = '';
+  renderMasters();
+});
+
 // ---- Render all ----
 function renderAll(){
   renderToday();
@@ -1980,12 +2136,14 @@ function renderAll(){
   renderCode();
   renderLeet();
   renderBody();
+  renderFrench();
+  renderMasters();
   renderStack();
 }
 
 // ---- 2-year countdown ----
 function updateCountdown(){
-  const end = new Date(2028, 9, 10, 0, 0, 0); // Oct 10, 2028
+  const end = new Date(2028, 9, 20, 0, 0, 0); // Oct 20, 2028
   const now = new Date();
   const diff = end - now;
   if(diff <= 0){
@@ -2006,9 +2164,11 @@ function updateCountdown(){
   await loadState();
   setupFastStartSelect();
   setupVigilDaySelect();
+  setupFrenchLevel();
+  fillMastersInputs();
   setupEvangPicker();
   renderAll();
-  setInterval(()=>{ renderToday(); renderHabits(); renderCode(); renderLeet(); renderStack(); }, 60000);
+  setInterval(()=>{ renderToday(); renderHabits(); renderCode(); renderLeet(); renderFrench(); renderMasters(); renderStack(); }, 60000);
   updateCountdown();
   setInterval(updateCountdown, 1000);
 })();
