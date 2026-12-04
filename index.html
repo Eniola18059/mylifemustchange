@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Rule — Oct 20, 2026 → Oct 20, 2028</title>
+<title>The Rule — Dec 4, 2026 → Dec 4, 2028</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -182,6 +182,7 @@
     user-select:none;
   }
   .day-chip.on{background:var(--wine-soft);border-color:var(--wine);color:#D98A97;}
+  .day-chip.fast.on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);}
 
   /* MONEY */
   table{width:100%;border-collapse:collapse;font-size:13.5px;}
@@ -271,7 +272,7 @@
 <div class="wrap">
 
   <header class="top">
-    <span class="eyebrow">The Rule &nbsp;·&nbsp; Oct 20, 2026 → Oct 20, 2028</span>
+    <span class="eyebrow">The Rule &nbsp;·&nbsp; Dec 4, 2026 → Dec 4, 2028</span>
     <h1 class="title">Ministry, money, and the work — in one place.</h1>
     <div class="subtitle">Not a document you'll rebuild for the sixth time. A dashboard you check.</div>
     <div class="cdown-row" id="cdownRow">
@@ -279,7 +280,7 @@
       <div class="cdown-unit"><span class="cdown-n" id="cd-h">—</span><span class="cdown-u">Hrs</span></div>
       <div class="cdown-unit"><span class="cdown-n" id="cd-m">—</span><span class="cdown-u">Min</span></div>
       <div class="cdown-unit"><span class="cdown-n" id="cd-s">—</span><span class="cdown-u">Sec</span></div>
-      <div class="cdown-label">until Oct 20, 2028</div>
+      <div class="cdown-label">until Dec 4, 2028</div>
     </div>
   </header>
 
@@ -290,6 +291,7 @@
     <button data-view="pillars">Pillars</button>
     <button data-view="weekly">Weekly Rule</button>
     <button data-view="systems">Systems</button>
+    <button data-view="elog">Coding</button>
     <button data-view="roadmap">Roadmap</button>
   </nav>
 
@@ -302,7 +304,7 @@
         <div class="ring-box">
           <div class="ring" id="fastRing">
             <div class="ring-inner">
-              <div class="ring-label">Fast breaks</div>
+              <div class="ring-label">Fast</div>
               <div class="ring-time" id="breakTime">—</div>
               <div class="ring-sub" id="breakSub">—</div>
             </div>
@@ -312,18 +314,17 @@
           <div class="fact-row"><span class="k">Day type</span><span class="v" id="dayType">—</span></div>
           <div class="fact-row"><span class="k">Study hours today</span><span class="v" id="studyHours">—</span></div>
           <div class="fact-row"><span class="k">LeetCode</span><span class="v">Every day</span></div>
-          <div class="fact-row"><span class="k">SE / CS / Maths</span><span class="v" id="theoryToday">1h</span></div>
+          <div class="fact-row"><span class="k">SE / CS / Maths</span><span class="v" id="theoryToday">—</span></div>
           <div class="fact-row"><span class="k">Days to laptop deadline</span><span class="v" id="laptopDays">—</span></div>
           <div class="fact-row"><span class="k">Days to debt deadline</span><span class="v" id="debtDays">—</span></div>
         </div>
       </div>
 
-      <div class="inline-config">
-        <span>Your 18h fast starts (last meal):</span>
-        <select id="fastStart"></select>
-        <span id="fastBreakNote"></span>
+      <div style="margin-top:16px;">
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:6px;">Your 4 fasting days each week (tap to set):</div>
+        <div class="day-picker" id="fastDaysPicker"></div>
       </div>
-      <div class="inline-config" style="margin-top:10px;">
+      <div class="inline-config" style="margin-top:14px;">
         <span>Your vigil day (weekday — Sunday is now rest):</span>
         <select id="vigilDay"></select>
       </div>
@@ -334,21 +335,25 @@
     </div>
 
     <div class="panel">
-      <h2>Stack — right now</h2>
-      <div class="desc" id="stackNowDesc">—</div>
-      <div id="stackNow"></div>
+      <h2>Coding roadmap — right now</h2>
+      <div class="desc">Pick the stage you're in; the day-by-day plan is in the Coding tab.</div>
+      <div class="inline-config" style="margin-top:0;">
+        <span>Current stage:</span>
+        <select id="codingPhase"></select>
+      </div>
+      <div id="codingNow" style="margin-top:12px;"></div>
     </div>
 
     <div class="panel">
       <h2>Daily habits</h2>
-      <div class="desc">Tick today's non-negotiables. Coding and LeetCode tick themselves from the logs below; the grid shows the last 14 days.</div>
+      <div class="desc">Tick today's non-negotiables. Coding, LeetCode and French tick themselves from the logs below; the grid shows the last 14 days.</div>
       <ul class="checklist" id="habitToday"></ul>
       <div class="week-table-wrap" style="margin-top:14px;"><table class="week-table" id="habitGrid"></table></div>
     </div>
 
     <div class="panel">
       <h2>Coding hours</h2>
-      <div class="desc">Target: 4h every day — about 3h building the current project and 1h studying the current tech (build &gt; watch). The loop: learn → build → get stuck → research → solve → improve → document. Log time as you finish a block — it adds to today's total.</div>
+      <div class="desc">Target: about 3h every day (21h a week) building the current project and studying the current tech (build &gt; watch). Together with SE / CS and LeetCode this makes the 40h week. The loop: learn → build → get stuck → research → solve → improve → document. Log time as you finish a block — it adds to today's total.</div>
       <div class="income-form">
         <input type="number" id="codeHours" placeholder="Hours" step="0.25" style="width:100px;">
         <button class="btn" id="addCodeBtn">Add to today</button>
@@ -360,11 +365,31 @@
     </div>
 
     <div class="panel">
+      <h2>Weekly study — 40h</h2>
+      <div class="desc">The weekly target is 40 hours across coding, SE / CS and LeetCode: about 21h coding, 12h SE / CS / Maths and 7h LeetCode. Coding and LeetCode time are logged in their own panels; log SE / CS / Maths time here. Totals look at the last 7 days.</div>
+      <div class="income-form">
+        <input type="number" id="theoryHours" placeholder="Hours" step="0.25" style="width:100px;">
+        <button class="btn" id="addTheoryBtn">Add to today</button>
+      </div>
+      <div class="fact-row" style="margin-top:10px;"><span class="k">SE / CS / Maths today</span><span class="v" id="theoryTodayLog">—</span></div>
+      <div class="fact-row"><span class="k">Coding, last 7 days</span><span class="v" id="codeWk">—</span></div>
+      <div class="fact-row"><span class="k">SE / CS / Maths, last 7 days</span><span class="v" id="theoryWeek">—</span></div>
+      <div class="fact-row"><span class="k">LeetCode time, last 7 days</span><span class="v" id="leetWk">—</span></div>
+      <div class="fact-row"><span class="k">Total, last 7 days</span><span class="v" id="weekTotal">—</span></div>
+      <div class="bars" id="weekBars"></div>
+      <div class="log-list" id="theoryLogList"></div>
+    </div>
+
+    <div class="panel">
       <h2>LeetCode</h2>
-      <div class="desc">At least one serious problem a day (about 7 a week — the stack plan's target is 5–8). Set a time limit per problem, note what you got wrong, and retry the failures a week later. Today doesn't break the streak until the day ends.</div>
+      <div class="desc">At least one serious problem a day (about 7 a week), roughly 1h a day — the time counts toward the 40h week (log it with “Add time”). Set a time limit per problem, note what you got wrong, and retry the failures a week later. Today doesn't break the streak until the day ends.</div>
       <div class="income-form">
         <input type="number" id="leetCount" placeholder="Problems" min="1" step="1" style="width:100px;">
         <button class="btn" id="addLeetBtn">Add to today</button>
+      </div>
+      <div class="income-form">
+        <input type="number" id="leetHours" placeholder="Hours spent" step="0.25" style="width:120px;">
+        <button class="btn" id="addLeetHoursBtn">Add time</button>
       </div>
       <div class="fact-row" style="margin-top:10px;"><span class="k">Current streak</span><span class="v" id="leetStreak">—</span></div>
       <div class="fact-row"><span class="k">Last 7 days</span><span class="v" id="leetWeek">—</span></div>
@@ -419,12 +444,12 @@
   <div class="view" id="view-money">
     <div class="panel">
       <h2>The next 7 months</h2>
-      <div class="desc">₦2.5m in loans repaid over 6 months (Oct–Mar), a new laptop bought Nov–Jan, and an apartment rented by April — adjust below anytime if it changes.</div>
+      <div class="desc">₦2.5m in loans repaid over 6 months (Oct–Mar), a good laptop bought in March, and an apartment rented by April — adjust below anytime if it changes.</div>
       <table>
         <tr><th>Goal</th><th>Target</th><th>Deadline</th><th>Monthly need</th></tr>
         <tr><td>Loans cleared</td><td class="num" id="debtTargetCell">₦2.5m</td><td>6 months (end Mar 2027)</td><td class="num" id="debtNeedCell">~₦417k</td></tr>
-        <tr><td>New laptop</td><td class="num">~₦450k</td><td>Nov 2026 – end Jan 2027</td><td class="num">~₦150k</td></tr>
-        <tr><td><b>Combined, Nov–Jan</b></td><td></td><td></td><td class="num" id="comboNeedCell"><b>~₦567k</b></td></tr>
+        <tr><td>Good laptop</td><td class="num" id="laptopTargetCell">~₦450k</td><td>Dec 2026 – end Mar 2027</td><td class="num" id="laptopNeedCell">~₦113k</td></tr>
+        <tr><td><b>Combined, Dec–Mar</b></td><td></td><td></td><td class="num" id="comboNeedCell"><b>~₦567k</b></td></tr>
         <tr><td>Rent an apartment</td><td class="num" id="aptTargetCell">TBD</td><td>April 2027</td><td class="num">—</td></tr>
       </table>
       <div class="inline-config" style="margin-top:14px;">
@@ -432,11 +457,16 @@
         <input type="number" id="debtInput" value="2500000" step="10000" style="width:130px;">
         <button class="btn small" id="recalcBtn">Recalculate</button>
       </div>
+      <div class="inline-config">
+        <span>Laptop budget: ₦</span>
+        <input type="number" id="laptopInput" value="450000" step="10000" style="width:130px;">
+        <button class="btn small" id="setLaptopBtn">Set</button>
+      </div>
     </div>
 
     <div class="panel">
       <h2>Income vs. what's needed</h2>
-      <div class="desc">Log what actually came in each month. The bar shows it against the monthly target for Nov–Jan (loans ÷ 6 + laptop ÷ 3); from Feb it drops to loans ÷ 6 alone.</div>
+      <div class="desc">Log what actually came in each month. The bar shows it against the monthly target for Dec–Mar (loans ÷ 6 + laptop ÷ 4).</div>
       <div class="income-form">
         <input type="text" id="incMonth" placeholder="Month, e.g. Sep 2026" style="flex:1;min-width:140px;">
         <input type="number" id="incAmount" placeholder="₦ amount" style="width:130px;">
@@ -510,6 +540,12 @@
     </div>
 
     <div class="panel">
+      <h2>Agency skills — this December</h2>
+      <div class="desc" id="agencySkillsDesc">—</div>
+      <div id="agencySkills"></div>
+    </div>
+
+    <div class="panel">
       <h2>Retainers</h2>
       <div class="desc">Counted from the pipeline above — tap a client's stage tag to advance it (Lead → … → Retainer).</div>
       <div class="fact-row"><span class="k">Active retainers</span><span class="v" id="retCount">—</span></div>
@@ -526,7 +562,7 @@
           <ul>
             <li>Convert 2–3 clients to monthly retainers — this raises your floor, not just one month's number</li>
             <li>Push the WordPress maintenance offering already scoped</li>
-            <li>Take PHP/Laravel freelance work during BE-301 — income and skill-building at once</li>
+            <li>Take Python/FastAPI freelance work once Stage 2 is done — your roadmap says contract backend work becomes possible then</li>
           </ul>
         </div>
         <div class="pillar-card body">
@@ -553,10 +589,10 @@
         <div class="fact-row"><span class="k">Stretch, with a strong capstone + interview prep</span><span class="v">up to ~$2,500 / mo</span></div>
       </div>
       <div class="rule-block" style="margin-top:16px;">
-        <b>The honest conflict:</b> the full stack list (Python, FastAPI, PostgreSQL, React/TS, PHP/Laravel, Docker/CI/CD, then C, OS, networking and distributed systems) doesn't fit in 12 months. Year 1 stops at production-ready web engineering; the systems track is Year 2.
+        <b>The honest conflict:</b> the full roadmap (Python, FastAPI/PostgreSQL, React/TS, Laravel, mobile, then C/Go and systems) doesn't fit in 12 months. Your engineer.log plan puts first applications after Stage 3 (months 10–14), so a 12-month landing means applying right as the frontend stage finishes; the later stages come after.
       </div>
       <div class="rule-block" style="border-left-color:var(--teal);">
-        <b>The realistic path that does fit 12 months:</b> <b>one</b> product — the transport platform (React/TS → FastAPI → PostgreSQL) — taken from API to deployed, then rebuilt in Laravel and hardened with Docker/CI/CD. That is your three capstones, without three different stacks. Start monitoring listings at months 3–5, apply properly from months 7–12 while still building, not after everything is "finished." Systems work (C, OS, networking, distributed) is Year 2, on the job or alongside the agency's client work.
+        <b>The realistic path that does fit 12 months:</b> Stage 1 (Python, automation, scraping), Stage 2 (FastAPI + PostgreSQL backend), then Stage 3 (React/TS), carrying one real project all the way to deployed. Start monitoring listings at months 3–5 and apply properly from months 10–14, while still building. Systems work (C, Go, OS, distributed) comes after, on the job or alongside the agency's client work.
       </div>
     </div>
 
@@ -564,9 +600,9 @@
       <h2>Job search mechanics</h2>
       <div class="desc">A date alone isn't a system — this is what actually gets applications out.</div>
       <ul class="checklist" style="list-style:none;padding:0;">
-        <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);"><b style="color:var(--text);">CV and portfolio site kept current</b> — updated once per capstone milestone, not endlessly rebuilt</li>
+        <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);"><b style="color:var(--text);">CV and portfolio site kept current</b> — updated once per project milestone, not endlessly rebuilt</li>
         <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);"><b style="color:var(--text);">Channels:</b> remote job boards (We Work Remotely, RemoteOK), Turing/similar platforms, LinkedIn, direct outreach to companies already hiring remote backend devs. Local: LinkedIn Jobs, Indeed, Jobberman, MyJobMag and HotNigerianJobs (Lagos, Abuja, Port Harcourt and remote Nigerian roles)</li>
-        <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);"><b style="color:var(--text);">Timing:</b> start monitoring listings at months 3–5 (junior Python/backend, intern and graduate roles); the main first-job window is months 7–12. Search titles: Junior Software Engineer, Junior Python Developer, Junior Backend Developer, Junior Laravel/PHP Developer, Junior Full-Stack Developer, Graduate Software Engineer, Software Engineering Intern</li>
+        <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);"><b style="color:var(--text);">Timing:</b> start monitoring listings at months 3–5 (junior Python/backend, intern and graduate roles); the main first-job window is months 10–14 (after Stage 3). Search titles: Junior Software Engineer, Junior Python Developer, Junior Backend Developer, Junior Full-Stack Developer, Graduate Software Engineer, Software Engineering Intern</li>
         <li style="padding:8px 0;font-size:13.5px;color:var(--text-dim);">Track every application below — effort becomes visible, not just felt</li>
       </ul>
       <div class="income-form" style="margin-top:14px;">
@@ -598,7 +634,7 @@
       <h2>Learn to drive</h2>
       <div class="desc">Light on time, easy to fit around everything else — doesn't need its own weekday slot.</div>
       <div class="facts">
-        <div class="fact-row"><span class="k">Target: license obtained by</span><span class="v">~Month 5 (Feb 2027)</span></div>
+        <div class="fact-row"><span class="k">Lessons start</span><span class="v">August 2027</span></div>
         <div class="fact-row"><span class="k">Time cost</span><span class="v">2–3 lessons/week, weekends or evenings</span></div>
       </div>
       <ul class="checklist" style="list-style:none;padding:0;margin-top:10px;">
@@ -610,7 +646,7 @@
 
     <div class="panel">
       <h2>Masters programme</h2>
-      <div class="desc">Part-time and online, alongside everything else. Fill in the details, then add assignment and exam dates so they never sneak up.</div>
+      <div class="desc">Part-time and online, starting in 2027, alongside everything else. Fill in the details, then add assignment and exam dates so they never sneak up.</div>
       <div class="income-form" style="margin-top:0;">
         <input type="text" id="mastersName" placeholder="Programme / university" style="flex:1;min-width:180px;">
         <input type="text" id="mastersStart" placeholder="Starts, e.g. Jan 2027" style="width:160px;">
@@ -634,10 +670,9 @@
       <h2>Net worth — 2-year trajectory</h2>
       <div class="desc">Base case, built only from the agency profit targets already set. This is modeling off your own numbers, not financial advice — real months will beat this or miss it.</div>
       <div class="quarter"><span class="qtag">Now</span><div class="qbody">Starting point: <b>~–₦2.5m</b> (the debt). Nothing hidden here — this is the honest floor.</div></div>
-      <div class="quarter"><span class="qtag">M4</span><div class="qbody">New laptop bought by end of January — a one-off cost while the loans are still being repaid.</div></div>
-      <div class="quarter"><span class="qtag">M6</span><div class="qbody">Loans cleared by end of March. Net worth back to roughly <b>₦0</b> — the real win here is the reset, not a number.</div></div>
-      <div class="quarter"><span class="qtag">M7</span><div class="qbody">Apartment rented in April — another big one-off cost, so expect net worth to stay flat or dip before it climbs again.</div></div>
-      <div class="quarter"><span class="qtag">M12</span><div class="qbody">6 months of ~25% saved on a growing profit line. Net worth around <b>~₦700k–900k</b>.</div></div>
+      <div class="quarter"><span class="qtag">M4</span><div class="qbody">Loans cleared and a good laptop bought by end of March. Net worth back to roughly <b>₦0</b> — the real win here is the reset, not a number.</div></div>
+      <div class="quarter"><span class="qtag">M5</span><div class="qbody">Apartment rented in April — another big one-off cost, so expect net worth to stay flat or dip before it climbs again.</div></div>
+      <div class="quarter"><span class="qtag">M12</span><div class="qbody">Months of ~25% saved on a growing profit line. Net worth around <b>~₦700k–900k</b>.</div></div>
       <div class="quarter"><span class="qtag">M18</span><div class="qbody">Saving rate holding, profit line up. Net worth around <b>~₦1.8m–2.2m</b>.</div></div>
       <div class="quarter"><span class="qtag">M24</span><div class="qbody">Base case (agency only): <b>~₦3.5m–4m</b>. Stretch case, if the remote role lands on the Goals timeline: meaningfully higher, but that's a second income stream layering on top, not a guarantee — track it separately once it's real income, not before.</div></div>
     </div>
@@ -660,17 +695,17 @@
           <h3>Ministry</h3>
           <ul>
             <li>Pastoring + 3× weekly evangelism</li>
-            <li>3 audio teachings daily — stacked on walks/commute, not a separate block</li>
-            <li>Prayer &amp; Bible study, 5h/day — split AM devotion + a dedicated block</li>
-            <li>18-hour fast every day</li>
+            <li>3 Bible audio teachings daily — stacked on walks/commute, not a separate block</li>
+            <li>Prayer &amp; Bible study — daily</li>
+            <li>Fasting — 4 days a week, no fixed hours</li>
           </ul>
         </div>
         <div class="pillar-card career">
           <span class="fixed-note" style="color:#D98A97;">Flexible — adjusted for real hours</span>
           <h3>Career / Money</h3>
           <ul>
-            <li>Python → FastAPI/PostgreSQL → React/TS → PHP/Laravel (BE-301) → Docker/CI/CD/Redis — one product (the transport platform) built, rebuilt and hardened as the 3 capstones; C/OS/distributed systems are Year 2</li>
-            <li>4h coding every day, evangelism days included</li>
+            <li>Your engineer.log stages: Python, automation &amp; scraping → FastAPI/PostgreSQL → React/TS → Laravel → mobile → systems (C/Go). The Coding tab holds the day-by-day plan</li>
+            <li>40h a week across coding, SE / CS and LeetCode — about 21h coding (3h a day, evangelism days included), 12h SE / CS / Maths and 7h LeetCode</li>
             <li>LeetCode daily — a short, consistent block, not a weekend binge</li>
             <li>Year 1 ends production-ready; the longer systems track starts in Year 2 — expected, not a failure</li>
             <li>Agency work prioritized on lighter ministry days</li>
@@ -679,10 +714,10 @@
         <div class="pillar-card body">
           <h3>Body</h3>
           <ul>
-            <li>3–5× training/week, 45 min, timed shortly before the fast breaks (Push / Pull / Legs / Full body+core split works well)</li>
+            <li>3–5× training/week, 45 min (Push / Pull / Legs / Full body+core split works well)</li>
             <li>Daily walk — doubles as audio-teaching time</li>
-            <li>Eating window matched to fast-break time; protein + veg first when breaking</li>
-            <li>Lift near the start of the eating window, not deep into the fast</li>
+            <li>On fast days, break the fast with protein + veg first</li>
+            <li>Lifting is easiest on non-fast days, or after you've eaten on a fast day</li>
             <li>Track bodyweight + one lift number weekly — a steady pace is ~0.5kg/week (~2–3kg/month); much faster costs muscle and the energy you need for work</li>
           </ul>
         </div>
@@ -692,10 +727,10 @@
             <li>Fasting, vigil, and evangelism are already the training — protect them, don't add on top</li>
             <li>10-minute written reflection, weekly</li>
             <li>Reading — 20 min/night, starting with <i>Deep Work</i></li>
-            <li>SE / CS / Maths — 1h/day</li>
+            <li>SE / CS / Maths — about 12h a week, counted inside the 40h study target</li>
             <li>French (Duolingo) — 10 min/day</li>
           </ul>
-          <div style="margin-top:10px;font-size:11.5px;color:var(--text-dimmer);">~1.5h/day added here — stack French into any idle 10 minutes rather than a fixed slot, and keep SE/CS/Maths and reading as two separate short blocks rather than merging them into the coding time.</div>
+          <div style="margin-top:10px;font-size:11.5px;color:var(--text-dimmer);">Stack French into any idle 10 minutes rather than a fixed slot, and keep SE/CS/Maths and reading as separate short blocks rather than merging them into the coding time.</div>
         </div>
         <div class="pillar-card" style="border-top-color:#8FC7B3;">
           <h3>Presentation</h3>
@@ -734,8 +769,8 @@
     </div>
 
     <div class="panel">
-      <h2>SE / CS / Maths — what the hour covers</h2>
-      <div class="desc">Refresh and deepen — you already have the CS degree. Mon/Thu CS, Tue/Fri Maths, Wed/Sat SE, Sunday is review: go back over the week's notes.</div>
+      <h2>SE / CS / Maths — what the study block covers</h2>
+      <div class="desc">Refresh and deepen — you already have the CS degree. About 12h a week: Mon/Thu CS, Tue/Fri Maths, Wed/Sat SE, Sunday is review: go back over the week's notes.</div>
       <div class="pillar-grid">
         <div class="pillar-card career">
           <h3>Computer Science — Mon &amp; Thu</h3>
@@ -768,7 +803,7 @@
     </div>
 
     <div class="panel">
-      <h2>SE / CS / Maths — 1h/day</h2>
+      <h2>SE / CS / Maths — books</h2>
       <div class="desc">10 books, sequenced against your roadmap phases — fundamentals first, systems/cloud last. Add your maths resources here too.</div>
       <div class="income-form">
         <input type="text" id="csBookTitle" placeholder="Book title" style="flex:1;min-width:160px;">
@@ -799,10 +834,10 @@
         <div class="pillar-card mind" style="border-top-color:var(--wine);">
           <h3 style="font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;color:#D98A97;">Fast → eat flow</h3>
           <ul>
-            <li>18-hour fast daily, ~6-hour eating window — train near the start of the window</li>
+            <li>Fast 4 days a week, with no fixed clock times — break the fast when your day allows</li>
             <li>Break with protein + vegetables first, not carbs</li>
-            <li>Eating window: protein every meal (aim ~130–160g a day while losing weight), controlled carbs, vegetables freely — a modest deficit, not a feast</li>
-            <li>Mornings run fasted: water and unsweetened tea or coffee; if focus crashes for work, move the break earlier rather than pushing through</li>
+            <li>Protein at every meal (aim ~130–160g a day while losing weight), controlled carbs, vegetables freely — a modest deficit, not a feast</li>
+            <li>On fast days: water and unsweetened tea or coffee; if focus crashes for work, break the fast rather than pushing through</li>
             <li>Water throughout — this alone changes energy and skin more than anything else here</li>
           </ul>
         </div>
@@ -826,11 +861,11 @@
   <div class="view" id="view-weekly">
     <div class="panel">
       <h2>The weekly rule</h2>
-      <div class="desc">Updates live based on the evangelism days and fast settings you set on the Today tab.</div>
+      <div class="desc">Updates live based on the evangelism days, fasting days and vigil day you set on the Today tab.</div>
       <div class="week-table-wrap">
         <table class="week-table" id="weekTable">
           <thead>
-            <tr><th>Day</th><th>Fast breaks</th><th>Ministry</th><th>Study</th><th>Body</th></tr>
+            <tr><th>Day</th><th>Fast</th><th>Ministry</th><th>Study</th><th>Body</th></tr>
           </thead>
           <tbody id="weekTableBody"></tbody>
         </table>
@@ -864,7 +899,7 @@
       <ul class="checklist" style="list-style:none;padding:0;">
         <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);">Weigh in + one honest look, not a judgment session</li>
         <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);">Review income against the target on the Money tab</li>
-        <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);">Count study hours actually completed vs. planned</li>
+        <li style="padding:8px 0;border-bottom:1px dashed var(--border);font-size:13.5px;color:var(--text-dim);">Count study hours actually completed vs. the 40h-a-week plan</li>
         <li style="padding:8px 0;font-size:13.5px;color:var(--text-dim);">Name one win, one honest miss, one system fix — then close the review, don't dwell</li>
       </ul>
     </div>
@@ -917,12 +952,20 @@
     </div>
   </div>
 
+  <!-- CODING (engineer.log) -->
+  <div class="view" id="view-elog">
+    <div class="panel" style="padding:14px 18px;">
+      <div class="desc" style="margin:0;">Your full engineer.log roadmap, running inside the dashboard: day-by-day plan, projects, assessments, journal. It keeps its own progress and its own 40h timetable (CS, main language, projects, secondary tech, Linux/Git/Docker, docs, review). Those hours are tracked here, separately from the Weekly study panel on the Today tab.</div>
+    </div>
+    <iframe id="elogFrame" title="engineer.log" style="width:100%;height:calc(100vh - 190px);min-height:720px;border:1px solid var(--border);border-radius:10px;background:#fff;"></iframe>
+  </div>
+
   <!-- ROADMAP -->
   <div class="view" id="view-roadmap">
     <div class="panel">
-      <h2>Tech stack roadmap</h2>
-      <div class="desc">Picked from your engineer.log plan: one stack, one product. Windows overlap on purpose — the project sets the pace, so if you slip, stretch the window, not the hours.</div>
-      <div id="stackRoadmap"></div>
+      <h2>Coding roadmap</h2>
+      <div class="desc">The seven stages from your engineer.log plan, over five years. Stages advance on assessment results, not the calendar. The day-by-day plan, projects and assessments are in the Coding tab.</div>
+      <div id="codingRoadmap"></div>
     </div>
 
     <div class="panel">
@@ -930,32 +973,33 @@
       <div class="desc">Zoomed out — what the 2 years actually look like in three chapters, not eight quarters.</div>
       <div class="pillar-grid">
         <div class="pillar-card ministry">
-          <span class="fixed-note">Oct 2026 – May 2027 (M1–8)</span>
+          <span class="fixed-note">Dec 2026 – Jul 2027 (M1–8)</span>
           <h3>Foundation</h3>
           <ul>
-            <li>Laptop bought by end of Jan, loans cleared by end of Mar, apartment rented in Apr — the financial reset happens here</li>
-            <li>Driving license obtained</li>
-            <li>Python → FastAPI/PostgreSQL → React/TS: capstone #1 (the transport platform) deployed by ~month 6–8, fasting/evangelism rhythm fully locked in</li>
+            <li>Loans cleared and a good laptop bought by end of March, apartment rented in April — the financial reset happens here</li>
+            <li>Masters (part-time, online) begins in 2027</li>
+            <li>Stage 1 (Python, automation, scraping) done by ~month 4 and Stage 2 (FastAPI/PostgreSQL backend) by ~month 9; fasting (4 days a week) and evangelism rhythm fully locked in</li>
             <li>2–3 retainer clients signed, agency systems (deposit, testimonials, pipeline) running</li>
             <li>Net worth back to roughly ₦0 — not a loss, a reset</li>
           </ul>
         </div>
         <div class="pillar-card career">
-          <span class="fixed-note" style="color:#D98A97;">Jun 2027 – Jan 2028 (M9–16)</span>
+          <span class="fixed-note" style="color:#D98A97;">Aug 2027 – Mar 2028 (M9–16)</span>
           <h3>Momentum</h3>
           <ul>
-            <li>Laravel rebuild and production hardening (capstones #2–3), applications to junior roles underway</li>
-            <li>Masters (part-time) starts</li>
+            <li>Driving lessons start in August 2027</li>
+            <li>Stage 3 (frontend, React/TS) from ~month 10; junior-role applications start once its exit evidence is met</li>
+            <li>Masters coursework running alongside the 40h study week</li>
             <li>4–6 retainers running, profit climbing toward ~₦650k/mo</li>
             <li>Reading/SE-CS-Maths/French/accent habits fully automatic, not effortful</li>
             <li>Net worth crosses ~₦1.5m–2m</li>
           </ul>
         </div>
         <div class="pillar-card body">
-          <span class="fixed-note" style="color:#8FC7B3;">Feb 2028 – Oct 2028 (M17–24)</span>
+          <span class="fixed-note" style="color:#8FC7B3;">Apr 2028 – Dec 2028 (M17–24)</span>
           <h3>Harvest</h3>
           <ul>
-            <li>Year 2 systems track (C, OS, networking, distributed systems), remote role landed or agency at target income</li>
+            <li>Stages 4–5 (Laravel, mobile), with the systems track (C, Go, OS) starting around month 23; remote role landed or agency at target income</li>
             <li>8–12 retainer clients, profit at realistic ceiling (~₦700k–1.2m/mo)</li>
             <li>Masters coursework steady alongside everything else</li>
             <li>Net worth around ₦3.5m–4m base case</li>
@@ -968,15 +1012,15 @@
     <div class="panel">
       <h2>Quarterly checkpoints</h2>
       <div class="desc">Eight quarters, three lanes: money, career, ministry/body.</div>
-      <div class="quarter"><span class="qtag">Q1</span><div class="qbody"><b>Oct–Dec '26</b> — 2+ retainer clients signed, income tracked weekly, laptop bought by end of January, loan repayment underway. Python fundamentals → web basics → first small API, at your adjusted pace. Fasting/evangelism rhythm holding, training habit formed.</div></div>
-      <div class="quarter"><span class="qtag">Q2</span><div class="qbody"><b>Jan–Mar '27</b> — Loans cleared by end of March; laptop already bought. Capstone #1 (the transport platform) deployed by about March. Reflection habit unbroken 60+ days.</div></div>
-      <div class="quarter"><span class="qtag">Q3</span><div class="qbody"><b>Apr–Jun '27</b> — Apartment rented in April. Income floor stable at ₦400k+/mo. BE-301 (PHP/Laravel) underway via real client work — rebuild part of the platform in Laravel.</div></div>
-      <div class="quarter"><span class="qtag">Q4</span><div class="qbody"><b>Jul–Sep '27</b> — Production hardening (Docker, CI/CD, Redis) on the platform; main first-job application window open. Full year of training log. <b>Masters application/enrollment window (format TBD — see note below).</b></div></div>
-      <div class="quarter"><span class="qtag">Q5–Q8</span><div class="qbody"><b>Oct '27–Oct '28</b> — Continued income growth. C, OS, networking and distributed systems, first open-source contributions, remote applications continue. Masters coursework running part-time alongside. Ministry and discipline now fully steady-state.</div></div>
+      <div class="quarter"><span class="qtag">Q1</span><div class="qbody"><b>Dec '26–Feb '27</b> — 2+ retainer clients signed, income tracked weekly, loan repayment underway. Stage 1 of engineer.log: Python fundamentals, then scraping &amp; automation, at 40h a week. Fasting (4 days a week) and evangelism rhythm holding, training habit formed.</div></div>
+      <div class="quarter"><span class="qtag">Q2</span><div class="qbody"><b>Mar–May '27</b> — Loans cleared and a good laptop bought by end of March. Apartment rented in April. Stage 1 exit, then into Stage 2 (FastAPI + PostgreSQL). Masters begins this year — confirm the intake date. Reflection habit unbroken 60+ days.</div></div>
+      <div class="quarter"><span class="qtag">Q3</span><div class="qbody"><b>Jun–Aug '27</b> — Stage 2: auth, Redis, Docker and a deployed backend with tests. Income floor stable at ₦400k+/mo. Driving lessons start in August.</div></div>
+      <div class="quarter"><span class="qtag">Q4</span><div class="qbody"><b>Sep–Nov '27</b> — Stage 3: HTML/CSS, JavaScript, TypeScript, React. Main first-job application window opens at Stage 3 exit. Full year of training log.</div></div>
+      <div class="quarter"><span class="qtag">Q5–Q8</span><div class="qbody"><b>Dec '27–Dec '28</b> — Stage 3 exit and applications, then Stages 4–5 (Laravel, mobile); systems track starts around month 23. Continued income growth, first open-source contributions later. Masters coursework running part-time alongside. Ministry and discipline now fully steady-state.</div></div>
     </div>
     <div class="panel">
       <div class="rule-block" style="border-left-color:var(--wine);">
-        <b>Masters — confirmed part-time/online:</b> placed starting ~month 12 (~Sep 2027). This is the format that's compatible with the job search push, the agency, and ministry all running at once — worth protecting that boundary if the specific program ever tempts you toward a heavier course load.
+        <b>Masters — part-time/online, starting in 2027:</b> this is the format that's compatible with the job search push, the agency, and ministry all running at once — worth protecting that boundary if the specific program ever tempts you toward a heavier course load. Once it starts, the 40h study week will need to flex around its hours.
       </div>
     </div>
     <div class="panel">
@@ -986,6 +1030,187 @@
     </div>
   </div>
 
+  <script type="text/plain" id="elogSrc"><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>engineer.log</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"><style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#14202b;--mute:#62727f;--line:#e1e6eb;--acc:#0b7f78;--accb:#e0f3f1;--warn:#b7791f;--sh:0 1px 2px rgba(16,32,48,.06),0 6px 18px rgba(16,32,48,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d141a;--card:#151f28;--ink:#e8edf1;--mute:#8fa1af;--line:#25323d;--acc:#4fd1c5;--accb:#12312f;--warn:#e0a94a;--sh:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{display:flex;min-height:100vh}nav{width:236px;padding:22px 14px;background:#0f1b26;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+nav b{display:flex;align-items:center;gap:10px;padding:0 10px 22px;font-size:19px;color:#fff;letter-spacing:-.02em}nav b:before{content:"";width:12px;height:12px;border-radius:4px;background:#4fd1c5}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:#a9b9c6;padding:9px 12px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer;margin-bottom:2px}nav button:hover{background:#17293a;color:#fff}
+nav button.on{background:#1c3448;color:#5eead4;font-weight:650}main{flex:1;padding:30px 34px;max-width:1060px;min-width:0}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.03em;font-weight:700}h2{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}h3{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 14px;box-shadow:var(--sh)}.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}.g .card{margin:0}
+.mute{color:var(--mute);font-size:13px}.big{font-size:34px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 0}.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.today{border-top:4px solid var(--acc)}.today h3{font-size:23px;letter-spacing:-.02em}.row{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row:has(input[type=checkbox]:checked)>b{text-decoration:line-through;opacity:.55}
+input,select,textarea,button{font:inherit;color:var(--ink)}input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}textarea{width:100%;min-height:80px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}input[type=number]{width:76px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin-top:2px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}.btn:hover{filter:brightness(1.08)}
+details{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--card);box-shadow:var(--sh)}summary{padding:13px 16px;cursor:pointer;font-weight:600}summary:hover{color:var(--acc)}details>div{padding:0 16px 16px}
+.tag{font-size:12px;font-weight:500;background:var(--accb);border-radius:20px;padding:2px 10px;color:var(--acc);white-space:nowrap}a{color:var(--acc)}.col{display:flex;align-items:flex-end;gap:8px;height:130px}.col div{flex:1;text-align:center;font-size:11px;color:var(--mute)}.col i{display:block;background:var(--acc);border-radius:5px 5px 0 0;min-height:3px}
+@media(max-width:760px){.wrap{display:block}nav{width:auto;height:auto;position:static;display:flex;flex-wrap:wrap;gap:2px;padding:12px}nav b{width:100%;padding-bottom:10px}nav button{width:auto}main{padding:18px 14px}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body><div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const CAT={cs:"Computer Science",main:"Main language and concepts",proj:"Projects and implementation",sec:"Secondary technology",infra:"Linux, Git, Docker",docs:"Documentation, reading, revision",rev:"Weekly review and assessment"};
+const TT={1:[["cs",1],["main",2],["proj",2],["infra",1]],2:[["cs",1],["main",2],["proj",2],["sec",1]],3:[["cs",1],["main",2],["proj",2],["sec",1],["docs",1]],4:[["cs",1],["main",2],["proj",2],["sec",1],["infra",1]],5:[["cs",1],["proj",2],["sec",2],["docs",1]],6:[["cs",1],["proj",2],["infra",1],["docs",1]],0:[["cs",1],["rev",2]]};
+const DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const STAGE_FOCUS={1:["Python","Automation and scraping"],2:["Python and FastAPI","PostgreSQL and Redis"],3:["JavaScript and TypeScript","React"],4:["PHP","Laravel"],5:["React Native","Expo and native APIs"],6:["C and Go","OS, networking, databases"],7:["Architecture","Specialisation"]};
+const DAYS=[
+["Setup, terminal, first scripts","CS50x Lecture 0: binary, ASCII, algorithms","Python tutorial §3.1; Linux Command Line ch1–2","20 REPL expressions; navigate with cd, ls, mkdir","hello.py and a temperature converter"],
+["Variables, types, input","Decomposition: pseudocode for making tea, then a calculator","Automate the Boring Stuff (ABS) ch1; tutorial §3.1.2","Casting, f-strings, 10 type drills","Command-line calculator v1 (P1)"],
+["Conditions","Truth tables for AND, OR, NOT","ABS ch2 (if/elif/else); tutorial §4.1","12 condition problems (leap year, grade bands)","Calculator v2: menu and input validation"],
+["Loops","Linear search by hand; count the steps","ABS ch2 (while/for); tutorial §4.2–4.4","15 loop problems: FizzBuzz, digit sum, primes","Number-guessing game"],
+["Functions","Abstraction: split a program into functions on paper","ABS ch3; tutorial §4.7–4.9","Parameters, returns, scope: 10 drills","Refactor calculator and game into functions"],
+["Git and GitHub","Draw a commit history as a graph","Pro Git ch1 and ch2.1–2.5","init, add, commit, status, log, push","Push all work to GitHub with 5 meaningful commits"],
+["Review and assessment 1","Closed book: explain a CPU running a loop","Your journal and weak spots","Redo the two hardest exercises","Assessment 1: AI-free, 90 minutes"],
+["Strings","Grokking Algorithms ch1: binary search, Big O","ABS ch6; tutorial §3.1.2","Palindromes, word count, Caesar cipher","Password-strength checker"],
+["Lists and tuples","Grokking ch2: arrays vs linked lists, selection sort","ABS ch4; tutorial §5.1–5.3","Slicing, sorting, 12 list problems","In-memory contact list with search"],
+["Dictionaries and sets","Grokking ch3: recursion and the call stack","ABS ch5; tutorial §5.4–5.5","10 dict problems, set operations","Word-frequency counter"],
+["Files and paths","Grokking ch4: divide and conquer, quicksort","ABS ch9; tutorial §7.2; pathlib docs","Read, write, append, with-blocks","Text file analyzer (P8)"],
+["Exceptions","Big O drills: classify 10 snippets","Tutorial §8; ABS ch11 (first half)","try/except/finally, raise, custom messages","Personal expense tracker v1 (P2)"],
+["Records and persistence","Grokking ch5: hash tables","Tutorial §5.5 revisited","CRUD on dicts, save/load text","Student records system (P3)"],
+["Review and assessment 2","Closed book: explain recursion and hash tables","Journal and weak spots","Redo two failed items","Assessment 2: AI-free, 90 minutes"],
+["Modules and standard library","Implement a stack and queue with list/deque","Tutorial §6, §10.1–10.3","import styles, __name__ guard","Split P3 into modules"],
+["CSV","Sorting: write bubble sort, compare with sorted()","ABS ch16 (CSV); csv module docs","DictReader, DictWriter, quoting","Expense tracker v2 on CSV"],
+["JSON","Hash collisions: draw one","ABS ch16 (JSON); json docs","dump, load, nested data","Contact management app (P7)"],
+["Organising files","Time sort functions on 10k items","ABS ch10; shutil, os.walk docs","Walk a tree, move and copy safely","Automated file organizer (P4) with --dry-run"],
+["Bulk renaming","Big O of your organizer","ABS ch7 (regex basics)","Patterns, date stamps, collisions","Bulk renaming tool (P5) with preview and undo log"],
+["Data cleaning","Review Grokking ch1–5 summary","Linux CL ch5–6 (pipes, redirection)","Trim, dedupe, validate columns","CSV data cleaner (P6) with a rejected-rows report"],
+["Review and assessment 3","Closed book: Big O and sorting","Journal and weak spots","Redo failed items","Assessment 3: AI-free, 90 minutes"],
+["Command-line tools","Big O review drills","argparse docs; Linux CL ch9 (permissions)","Arguments, flags, exit codes","Turn P4 and P5 into proper CLIs"],
+["Debugging","Recursion drills on the call stack","ABS ch11; pdb docs","Read tracebacks; use pdb","Plant 5 bugs in old code, then find them"],
+["Intro to testing","Grokking ch6: breadth-first search (read)","pytest getting-started page","assert, fixtures, parametrize","10 tests for the calculator and CSV cleaner"],
+["Portfolio polish","Sorting comparison write-up","venv docs; Pro Git ch2.5","requirements.txt, README, .gitignore","Make every project run from a fresh clone"],
+["Exam preparation","Weekly CS mini-exam","Revise weak topics","Redo weak drills","Rebuild one old project from memory"],
+["Month 1 examination","CS part of the exam","None: closed book","20 questions, 3 programs, 2 debug tasks","AI-free, 3 hours; explain your code aloud"],
+["Month review and gate","Plan Month 2 CS: Grokking ch5–9","Your scores and journal","Revise the weakest area","Retrospective; pass at 70% or more, else a revision week"]];
+const DET=[
+{cs:["10 min: write down what you think happens when a program runs.","35 min: watch CS50x Lecture 0 up to the end of the binary and ASCII section. Pause and take notes.","15 min: convert 13, 25 and 100 to binary by hand. Write your name as ASCII codes."],
+main:["20 min: install Python 3 (tick Add to PATH on Windows) and VS Code. Check with python --version.","40 min: read Python tutorial §3.1 (numbers, strings). Type every example into the REPL.","30 min: run 20 expressions in the REPL: + - * / // % **, string joining and repeating, len().","30 min: write hello.py and run it with python hello.py."],
+proj:["Build two scripts: temp_c_to_f.py and temp_f_to_c.py.","Each asks for a number with input(), converts with float(), and prints the result with an f-string. F = C*9/5+32.","Save both in engineer-log/day01/. Run them 5 times with different values, including negatives."],
+infra:["Read Linux Command Line ch1–2.","In a terminal run: pwd, ls, cd, mkdir engineer-log, cd engineer-log, mkdir day01. Use this folder for all your work."]},
+{cs:["10 min: redo yesterday's binary conversions from memory.","35 min: write pseudocode for making tea, then for a calculator: inputs, steps, output.","15 min: trace your calculator pseudocode by hand with 2 + 3."],
+main:["40 min: read Automate the Boring Stuff ch1 and tutorial §3.1.2. Type every example.","40 min: predict the result before running: type(3/2), int('5')+1, '5'*3, str(5)+'5', 10//3.","40 min: write a script that asks name and age and prints the year they turn 100."],
+proj:["Calculator v1 (P1): ask for two numbers and an operator (+ - * /).","Print the result. If dividing by zero, print a clear message instead of crashing (use an if check).","Save as day02/calc.py. Commit later on Day 6."],
+sec:["60 min: read the intro of Automate the Boring Stuff. List 5 tasks from your own life or work you could automate. Write them in the Journal."]},
+{cs:["10 min: review truth tables from memory.","35 min: build truth tables for AND, OR, NOT, and A AND NOT B.","15 min: write 5 real-life rules as boolean expressions (e.g. age >= 18 and has_id)."],
+main:["40 min: read ABS ch2 (if/elif/else, boolean operators) and tutorial §4.1.","80 min: solve 12 problems: leap year, odd/even, grade bands, largest of three, valid triangle, ticket price by age, and 6 more of your own."],
+proj:["Calculator v2: add a menu (1 add, 2 subtract, 3 multiply, 4 divide, 0 quit).","Reject invalid menu choices and non-numeric input with if checks. No try/except yet.","Save as day03/calc2.py."],
+sec:["60 min: pick one task from your Day 2 list. Write its manual steps as numbered pseudocode in the Journal."],
+docs:["60 min: create README.md in engineer-log: purpose, folder layout, how to run each script."]},
+{cs:["10 min: review conditions.","35 min: linear search by hand: find 7 in a list of 10 numbers and count comparisons. Write it in pseudocode.","15 min: state the best and worst case for 10 items and for 1,000 items."],
+main:["40 min: read ABS ch2 (while, for, range, break, continue) and tutorial §4.2–4.4.","80 min: solve 15 problems: FizzBuzz, sum 1..n, digit sum, factorial, multiplication table, primes under 50, reverse a string, count vowels, and 7 more."],
+proj:["Number-guessing game: random number 1–100 (import random).","7 guesses maximum, higher/lower hints, and a play-again option.","Save as day04/guess.py."],
+sec:["60 min: turn your chosen automation task's pseudocode into Python comments (a skeleton). No code yet."],
+infra:["Read Linux Command Line ch3–4.","60 min: in a scratch folder, practise ls -l, cp, mv, rm, mkdir -p and wildcards (*.txt)."]},
+{cs:["10 min: review functions.","35 min: abstraction: on paper, split your calculator into functions. List name, inputs and output for each.","15 min: explain to yourself why a function is easier to test than a script."],
+proj:["Refactor calculator and guessing game into functions (add, subtract, get_number, show_menu, play_round).","Use parameters and return values. No global variables.","Save as day05/calc_func.py and guess_func.py."],
+sec:["Functions are learned in this block because Friday has no main-language block.","30 min: read ABS ch3 and tutorial §4.7–4.9.","30 min: 10 drills: functions with defaults, multiple returns, scope (a variable inside a function is not visible outside).","60 min: rewrite your Day 3 task skeleton as functions."],
+docs:["60 min: add a docstring or comment to every function. Update the README."]},
+{cs:["10 min: review functions.","35 min: draw a commit history as a graph for 5 commits and mark HEAD.","15 min: explain commit, staging area and remote in your own words."],
+proj:["40 min: read Pro Git ch1 and ch2.1–2.5.","Install git. Run git config for your name and email. In engineer-log run git init.","Make 5 commits, one per day's work, with clear messages (e.g. 'Add calculator v2 with menu').","Create a GitHub repository. Run git remote add origin <url> and git push."],
+infra:["60 min: set up GitHub login (SSH key or token). Add a .gitignore with __pycache__/ and .venv/.","Practise git status, git diff, git log --oneline, git restore."],
+docs:["60 min: write the Week 1 summary in the Journal: what you built, what broke, one thing you can explain without notes."]},
+{cs:["60 min closed book: write on paper how a CPU runs a loop that adds 1 to 10: fetch, decode, execute, in your own words."],
+rev:["90 min Assessment 1 (AI-free, no notes). Ten questions: 1) type(7/2)? 2) 7//2, 7%2, 2**3? 3) = vs ==? 4) range(2,10,3) gives? 5) 'ab'*3? 6) what does a function without return give back? 7) can code outside a function see its local variable? 8) fix '12' + 3. 9) why can a while loop run forever? 10) what does break do?","Then two programs: sum of the even numbers 1–100; a function that returns the largest item of a list without max().","30 min: score it in the Assessments tab, write 3 weak spots in the Journal, redo the two hardest exercises."]}];
+const SET={cs:["10 min: create a free CS50x account at cs50.harvard.edu/x.","35 min: watch the first part of Lecture 0 (what computer science is, problem solving).","15 min: write in your own words what a computer does."],rev:["20 min: install Python 3 (tick Add to PATH on Windows). Check with python --version.","20 min: install VS Code and its Python extension.","20 min: install Git and create a GitHub account.","20 min: create the folder engineer-log with a day01 folder inside.","40 min: read Linux Command Line ch1. Open a terminal and run pwd and ls."]};
+const taskFor=(ds,c)=>{const n=dayNo(ds);if(n==0&&SET[c])return"<ol style='margin:4px 0 0 18px;padding:0'>"+SET[c].map(t=>"<li>"+esc(t)+"</li>").join("")+"</ol>";if(n<1||n>28)return"";const d=DAYS[n-1];let x=n<=7?DET[n-1][c]:null;if(!x&&n<=7){const sc=TT[D(ds).getDay()].map(a=>a[0]),dt=DET[n-1],miss=sc.filter(k=>!dt[k]),spare=Object.keys(dt).filter(k=>!sc.includes(k)),j=miss.indexOf(c);if(j>=0&&spare[j])x=dt[spare[j]]}if(x)return"<ol style='margin:4px 0 0 18px;padding:0'>"+x.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ol>";
+if(n>=1){const rp="Read: "+d[2]+". Practise: "+d[3]+".";const m={cs:d[1],main:rp,proj:d[4],rev:d[4],sec:rp,infra:rp,docs:rp};if(m[c])return esc(m[c])+" <span class='mute'>(Detailed steps for this day are not written yet.)</span>"}return""};
+const STAGES=[
+["1 Foundations, automation, scraping","Months 1–4","Python fluency, Git, Linux, APIs, scraping, SQLite, pytest","Python tutorial; Automate the Boring Stuff; Pro Git ch1–3; Linux Command Line parts 1–2","29 projects, 8 in Month 1","Build a pipeline app with no tutorial; 10 pytest tests; month exams at 70% or more","Nothing to apply for yet; start the GitHub profile"],
+["2 Backend engineering","Months 5–9","FastAPI, SQL, PostgreSQL, Redis, auth, Docker, deployment","FastAPI docs; PostgreSQL docs (tutorial, SQL, indexes, concurrency); Docker get-started","Auth API, blog API, task backend, booking backend, jobs service, payment sandbox, SaaS","Deployed API with auth, migrations and tests; explain your schema","Freelance and contract backend work becomes possible"],
+["3 Frontend engineering","Months 10–14","HTML, CSS, JavaScript, TypeScript, React, full stack","The Odin Project (foundations, JavaScript); Full Stack Open parts 0–5, with a FastAPI backend","Portfolio site, task manager, admin dashboard, booking UI, e-commerce, analytics","Full-stack app live with tests. Start applying to junior roles here","Junior full-stack and backend applications"],
+["4 PHP and Laravel","Months 15–18","PHP, OOP, Composer, Laravel, queues, testing","PHP manual (language reference); Laravel docs","Laravel CMS; Laravel booking app; rebuild one FastAPI API in Laravel","Explain Laravel vs FastAPI choices; deploy a Laravel app","Wider freelance market; agency roles"],
+["5 Mobile engineering","Months 19–22","React Native, Expo, native APIs, offline, deployment","React Native docs; Expo docs","Expense app, task app, delivery tracking, transport booking","App connected to your own backend and installable on Android","Mobile and full-stack roles"],
+["6 Systems and advanced CS","Months 23–36","C, Go, OS, networking, architecture, concurrency, distributed systems","CSAPP; Tour of Go; DDIA parts I–II; Pragmatic Programmer","Shell, C utility, HTTP server, cache, task processor, message queue","Explain memory, processes and sockets; ship Go services with tests","Backend and infrastructure roles"],
+["7 Advanced and specialisation","Years 4–5","Architecture, reliability, security, performance, open source","DDIA; CLRS selected chapters; chosen specialist resources","Distributed application; open-source contributions; capstone phase 5","Merged open-source PRs; production-grade capstone","Senior-track and international remote roles"]];
+const BLOCKS=[
+[["Month 2","OOP basics, modules, virtual environments","Python tutorial §6 (Modules) and §9 (Classes); Python docs: venv"],["Month 2","How the web works, HTML, CSS selectors, requests, Beautiful Soup, robots.txt, rate limiting","Automate the Boring Stuff ch12 (web scraping); requests quickstart and Beautiful Soup docs (library docs, added)"],["Month 3","OOP in depth, generators, decorators, context managers, type hints","Python tutorial §9–10; Fluent Python ch7 (decorators) and the data model chapters"],["Month 3","Testing, browser automation, retries, SQLite storage","pytest 'Get started' docs; Playwright for Python 'Getting started'; sqlite3 docs"],["Month 4","asyncio basics, PostgreSQL intro, git branching, env variables, basic deployment","Python docs: asyncio 'Coroutines and Tasks'; PostgreSQL docs Tutorial ch1–3; Pro Git ch3"]],
+[["Month 5","HTTP, REST, FastAPI basics: path and query parameters, request bodies, Pydantic models, error handling","FastAPI docs: Tutorial from First Steps to Handling Errors"],["Months 5–6","SQL: tables, constraints, joins, indexes, transactions, EXPLAIN","PostgreSQL docs: Tutorial ch1–3; SQL Language ch5 (Data Definition), 6, 7, 11 (Indexes), 13 (Concurrency Control), 14 (Performance Tips)"],["Months 6–7","SQLAlchemy and migrations","FastAPI docs: SQL (Relational) Databases; SQLAlchemy 2.0 tutorial; Alembic tutorial (library docs, added)"],["Month 7","Authentication, JWT, password hashing, authorization, OWASP","FastAPI docs: Security (OAuth2 with password and JWT); OWASP Top 10"],["Month 8","Redis caching, background tasks, async endpoints, API tests","Redis docs (data types, caching); FastAPI docs: Background Tasks, Testing"],["Month 9","Docker, Compose, deployment, logging","Docker get-started Parts 1–6; FastAPI docs: Deployment (Docker)"]],
+[["Month 10","HTML and CSS: structure, Flexbox, Grid, responsive layout","The Odin Project: Foundations (HTML and CSS, Flexbox), then Intermediate HTML and CSS"],["Months 10–11","JavaScript: variables, functions, objects, arrays, DOM, events, closures, modules, promises, async/await, fetch","The Odin Project: JavaScript course (fundamentals, objects, DOM, asynchronous code, working with APIs)"],["Month 12","TypeScript: types, interfaces, narrowing, generics","TypeScript Handbook (official, added: library has no TS text); Full Stack Open Part 9 a–b"],["Months 12–13","React: components, props, state, hooks, forms, fetching data","Full Stack Open Part 0 a–b, Part 1 a–e, Part 2 a–e. Replace json-server with your FastAPI backend"],["Month 13","Login flow, props.children, testing React, end-to-end tests","Full Stack Open Part 5 a–d. Use your FastAPI JWT login instead of the Node one"],["Month 14","Routing, custom hooks, state management with Context and React Query, React with TypeScript","Full Stack Open Part 7 a–b, Part 6 (React Query, useReducer and context), Part 9 c–d"],["Month 14","Connect everything: CORS, auth, error states, deployment","Transport platform phase 2; FastAPI docs: CORS"]],
+[["Month 15","PHP language: types, control flow, functions, arrays, classes, namespaces, exceptions, sessions, cookies, Composer","PHP manual: Language Reference; Features: Sessions and Cookies; Composer 'Basic usage'"],["Month 16","Laravel basics: routing, middleware, controllers, requests, validation, Blade, errors, logging","Laravel docs: Getting Started and The Basics"],["Month 17","Database, Eloquent, relationships, migrations, seeding, authentication, authorization","Laravel docs: Database, Eloquent ORM, Security"],["Month 18","Queues, jobs, events, notifications, testing, deployment, Laravel vs FastAPI write-up","Laravel docs: Digging Deeper, Testing, Deployment"]],
+[["Month 19","Expo setup, React Native core components, layout, touch, lists","Expo docs: Tutorial; React Native docs: Core Components, Layout, Handling Touches"],["Month 20","Navigation, state, API integration, authentication, secure storage","Expo Router docs; Full Stack Open Part 10 a–d; Expo SecureStore docs"],["Month 21","Camera, location, permissions, push notifications, offline storage","Expo docs: Camera, Location, Notifications, SQLite"],["Month 22","Testing, performance, Android build and release","Full Stack Open Part 10 e–f; Expo docs: EAS Build and Submit"]],
+[["Months 23–25","C: syntax, pointers, arrays, strings, memory, structs","CS50x Weeks 1–5 (C): lectures and problem sets"],["Months 26–28","Machine-level code, memory hierarchy, linking","CSAPP ch1–3, 6, 7"],["Months 29–31","Processes, signals, virtual memory, file I/O. Project: shell","CSAPP ch8–10; OSTEP (added) alongside"],["Months 31–32","Sockets and network programming. Project: HTTP server","CSAPP ch11; Kurose and Ross ch2–3 (added)"],["Months 32–34","Go: full tour, then goroutines and channels. Projects: cache, task processor","A Tour of Go (all sections); CSAPP ch12"],["Months 34–36","Storage, replication, partitioning, transactions, consensus. Project: message queue","DDIA ch1–9"]],
+[["Year 4","Reliability, observability, stream and batch processing","DDIA ch10–12; Pragmatic Programmer (finish)"],["Year 4","Advanced algorithms and NP-completeness","CLRS selected chapters (flows, string matching, ch34)"],["Year 4","Open source: pick one project, read issues, fix a small bug, submit a PR","The project's CONTRIBUTING file; Pro Git ch6"],["Year 5","Specialise: distributed systems, security, performance, AI/ML, or compilers","Choose one at the stage gate; resources picked with you then"]]];
+const CSU=[["Computational thinking and how programs run","M1","CS50x Lecture 0; Grokking ch1"],["Algorithms I: search, sort, recursion","M1–2","Grokking ch1–4"],["Algorithms II: hashing, BFS, Dijkstra, greedy, DP","M2–3","Grokking ch5–9"],["Logic, proofs, induction","M3–4","MIT OCW 6.042J"],["Sets, relations, functions, counting","M4–5","MIT OCW 6.042J"],["Graph theory, recurrences, Boolean algebra","M5–6","MIT OCW 6.042J"],["Data structures from scratch","M6–8","CLRS ch10–12 (selected)"],["Algorithm analysis, sorting, heaps","M8–10","CLRS ch2–4, 6–8"],["Backtracking, greedy, DP, graph algorithms","M10–13","CLRS ch15, 16, 22–24"],["Probability and statistics","M12–14","MIT OCW 18.05"],["Database fundamentals","M7–10","PostgreSQL docs; CS50x Week 7"],["Networking and the web","M9–12","Kurose and Ross, top-down approach ch1–2 (added: no networking text in library)"],["Security fundamentals","M11–12","OWASP Top 10 (added)"],["Software engineering principles","M13–16","The Pragmatic Programmer"],["Programming language concepts","M16–18","Fluent Python Part I; Crafting Interpreters ch1–3 (added)"],["Computer architecture and systems I","M19–28","CSAPP ch1–6"],["Operating systems","M26–32","OSTEP (added); CSAPP ch8–10"],["Networking II: sockets and TCP","M29–31","CSAPP ch11; Kurose and Ross ch3"],["Concurrency","M32–36","CSAPP ch12; Tour of Go"],["Theory of computation","M33–38","Sipser ch0–5, 7 (added)"],["Database internals","M34–38","DDIA ch1–4"],["Distributed systems","M37–46","DDIA ch5–12"],["Advanced algorithms and NP-completeness","M39–48","CLRS selected"],["Linear algebra","M40–44","MIT OCW 18.06"],["Architecture and reliability","M44–52","DDIA revisited; Pragmatic Programmer"],["Specialist electives (pick two): AI/ML, compilers, graphics, HPC","M49–60","MIT OCW; Crafting Interpreters part 3"]];
+const RES=[["Python official tutorial","Python","https://docs.python.org/3/tutorial/","Stage 1: §3–10"],["Automate the Boring Stuff","Python","https://automatetheboringstuff.com/","Stage 1: ch1–11, 16 first"],["Fluent Python (Ramalho)","Python","","Stage 1 end and advanced Python"],["Harvard CS50x","CS","https://cs50.harvard.edu/x/","Lecture 0, then Weeks 6–7 early; C weeks later"],["Grokking Algorithms (Bhargava)","Algorithms","","Months 1–3"],["CLRS Introduction to Algorithms","Algorithms","","Selected chapters from Month 6"],["CSAPP (Bryant, O'Hallaron)","Systems","","Month 19 onward"],["The Odin Project","Web","https://www.theodinproject.com/","Stage 3"],["Full Stack Open","React","https://fullstackopen.com/en/","Stage 3, with FastAPI backend"],["FastAPI documentation","Backend","https://fastapi.tiangolo.com/","Stage 2"],["PostgreSQL documentation","Databases","https://www.postgresql.org/docs/","Stage 2"],["PHP manual","PHP","https://www.php.net/manual/en/","Stage 4"],["Laravel docs","PHP","https://laravel.com/docs","Stage 4"],["React Native docs","Mobile","https://reactnative.dev/docs/getting-started","Stage 5"],["Expo docs","Mobile","https://docs.expo.dev/","Stage 5"],["A Tour of Go","Go","https://go.dev/tour/","Stage 6"],["Pro Git","Git","https://git-scm.com/book/en/v2","Month 1: ch1–2; ch3 in Month 4"],["The Linux Command Line (Shotts)","Linux","","Month 1: parts 1–2"],["Docker get-started","Docker","https://docs.docker.com/get-started/","Stage 2"],["MIT OpenCourseWare","Maths","https://ocw.mit.edu/","6.042J from Month 3"],["Designing Data-Intensive Applications","Architecture","","Stage 6"],["The Pragmatic Programmer","Engineering","","Month 13 onward"]];
+const PROJ=[["Command-line calculator","E","Python"],["Personal expense tracker","E","Python, CSV"],["Student records system","E","Python"],["Automated file organizer","E","Python"],["Bulk file renaming tool","E","Python"],["CSV data cleaner","E","Python"],["Contact management app","E","Python, JSON"],["Text file analyzer","E","Python"],["Website information extractor","E","requests, Beautiful Soup"],["Product scraper (permitted test site)","I","Beautiful Soup"],["News headline extractor","E","Beautiful Soup"],["Job listing collector (permitted sources)","I","Beautiful Soup"],["Automated CSV report generator","I","Python"],["API data collection app","I","requests, JSON"],["Website link checker","E","requests"],["Job application tracker","I","Python, SQLite"],["Multi-page web scraper","I","Beautiful Soup"],["Website monitoring app","I","Python"],["Price monitoring tool (permitted)","I","Python"],["Automated email/report generator","I","Python"],["Scraping and database storage app","P","SQLite"],["Browser form automation (test apps)","I","Playwright"],["Scraping and data pipeline app","P","Python, SQLite"],["Automated business reporting system","I","Python"],["First REST API","I","FastAPI"],["Inventory app with database","P","FastAPI, PostgreSQL"],["Task scheduling and automation platform","P","Python"],["Integrated automation application","P","Python"],["PDF/text processing tool","I","Python"],["Authentication API","I","FastAPI, JWT"],["Blog API","I","FastAPI"],["Task management backend","I","FastAPI"],["Booking platform backend","P","FastAPI, PostgreSQL"],["Notification service","I","FastAPI, Redis"],["Background job service","I","Redis"],["Payment integration sandbox","I","FastAPI"],["Multi-user SaaS application","P","FastAPI, PostgreSQL"],["Portfolio website","I","HTML, CSS, JS"],["Full-stack task manager","P","React, TypeScript, FastAPI"],["Admin dashboard","P","React, TypeScript"],["Booking interface","I","React"],["E-commerce frontend","I","React"],["Analytics dashboard","I","React"],["Laravel CMS","I","Laravel"],["Laravel booking app","P","Laravel"],["Expense mobile app","I","React Native"],["Task mobile app","I","React Native"],["Delivery tracking app","P","React Native"],["Transport booking mobile app","P","React Native"],["Basic shell","A","C"],["File processing utility","A","C"],["Simple HTTP server","A","C"],["Caching application","A","Go"],["Concurrent task processor","A","Go"],["Simplified message queue","A","Go"],["Distributed application","A","Go"],["Transport platform: backend (phase 1)","M","FastAPI, PostgreSQL"],["Transport platform: full stack (phase 2)","M","React, TypeScript"],["Transport platform: production (phase 3)","M","Payments, jobs, monitoring"],["Transport platform: mobile (phase 4)","M","React Native"],["Transport platform: architecture (phase 5)","M","Caching, observability"]];
+const TIER={E:"Learning exercise",I:"Intermediate",P:"Portfolio quality",M:"Major engineering",A:"Advanced systems"};
+const CAREER=["CV v1 written","LinkedIn profile complete","GitHub profile README and pinned repos","3 portfolio projects deployed with READMEs","First technical post published","Mock interview done (AI-free)","Coding assessment practice weekly","First open-source issue read and reproduced","Ready to apply: 3 deployed apps, tests, can explain every design choice"];
+const $=s=>document.querySelector(s);
+let S={start:"2026-12-04",stage:1,done:{},hrs:{},units:{},proj:{},scores:[],reviews:[],journal:[],career:{},apps:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem("elog")||"{}"))}catch(e){}
+if(!S.startMoved){if(S.start==="2026-11-30")S.start="2026-12-04";S.startMoved=true}
+const save=()=>{try{localStorage.setItem("elog",JSON.stringify(S))}catch(e){}};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const D=s=>new Date(s+"T00:00");const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dayNo=ds=>Math.floor((D(ds)-D(S.start))/864e5)+1;
+const wkStart=ds=>{const d=D(ds);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
+const wkDates=ds=>{const a=wkStart(ds);return[...Array(7)].map((_,i)=>{const d=new Date(a);d.setDate(a.getDate()+i);return iso(d)})};
+let view="dash",vdate=iso(new Date()),pday=null,cat="All";
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,Math.round(p))}%"></i></div>`;
+const sess=ds=>TT[D(ds).getDay()].map(([c,h],i)=>({c,h,i}));
+const sLabel=(c)=>c=="main"?STAGE_FOCUS[S.stage][0]:c=="sec"?STAGE_FOCUS[S.stage][1]:CAT[c];
+const hoursOn=ds=>Object.values(S.hrs[ds]||{}).reduce((a,b)=>a+(+b||0),0);
+const weekHours=ds=>wkDates(ds).reduce((a,d)=>a+hoursOn(d),0);
+const csDays=ds=>wkDates(ds).filter(d=>(S.done[d]||{})[0]).length;
+const dayDone=ds=>{const s=sess(ds);return s.every(x=>(S.done[ds]||{})[x.i])};
+function toggle(ds,i,pl){S.done[ds]=S.done[ds]||{};S.hrs[ds]=S.hrs[ds]||{};const v=!S.done[ds][i];S.done[ds][i]=v;if(v&&!S.hrs[ds][i])S.hrs[ds][i]=pl;if(!v)delete S.hrs[ds][i];save();render()}
+function setHrs(ds,i,v){S.hrs[ds]=S.hrs[ds]||{};S.hrs[ds][i]=+v;save();render()}
+function sessionsHtml(ds){return sess(ds).map(x=>`<div class="row"><input type="checkbox" aria-label="Done" ${(S.done[ds]||{})[x.i]?"checked":""} onchange="toggle('${ds}',${x.i},${x.h})"><b style="flex:1">${esc(dayNo(ds)==0&&x.c=="rev"?"Setup":sLabel(x.c))} <span class="mute">${x.h}h planned</span></b><label class="mute">Actual h <input type="number" min="0" max="12" step="0.25" value="${(S.hrs[ds]||{})[x.i]??""}" onchange="setHrs('${ds}',${x.i},this.value)"></label><div style="width:100%;font-size:14px">${taskFor(ds,x.c)}</div></div>`).join("")}
+function planHtml(n){const d=DAYS[n-1];const w=Math.ceil(n/7);return `<h3>Day ${n}, week ${w}: ${esc(d[0])}</h3>
+<div class="row"><b style="width:90px">CS hour</b><span>${esc(d[1])}</span></div><div class="row"><b style="width:90px">Read</b><span>${esc(d[2])}</span></div><div class="row"><b style="width:90px">Practise</b><span>${esc(d[3])}</span></div><div class="row"><b style="width:90px">Build</b><span>${esc(d[4])}</span></div>
+<div class="row"><b style="width:90px">Submit</b><span>${n%7==0||n==27?"Log your score in the Assessments tab and write 3 weak spots in the journal.":"Commit and push today's folder to GitHub; add a one-line summary to the journal."}</span></div>
+<div class="row"><b style="width:90px">Check</b><span>${n%7==0||n==27?"Score against the weighted rubric. Below 70% means prescribed revision, not promotion.":"Explain today's build aloud in 5 minutes without notes. Questions you can't answer go in the journal."}</span></div>`}
+function dash(){const t=iso(new Date()),n=dayNo(t),wd=weekHours(t);const dn=S.proj;const pd=PROJ.filter((_,i)=>(dn[i]||{}).s=="Done").length;const ud=CSU.filter((_,i)=>S.units[i]=="Done").length;
+const dd=DAYS.filter((_,i)=>{const d=new Date(D(S.start));d.setDate(d.getDate()+i);return dayDone(iso(d))}).length;
+let today=n==0?`<h3>Setup day</h3><p>Light day, 3 hours. Day 1 starts tomorrow, Monday. Do the sessions below so Day 1 can go straight into Python.</p>`:n<1?`<h3>Starts ${esc(S.start)}</h3><p>Your first day is ${DN[D(S.start).getDay()]}. Change the start date in Settings if needed.</p>`:n>28?`<h3>Month 1 plan finished</h3><p>Detailed plans for Month 2 onward are built at your stage gate. Use the roadmap and week plans until then.</p>`:planHtml(n);
+const up=[7,14,21,27,28].filter(x=>x>=n).slice(0,3).map(x=>`<div class="row">Day ${x}: ${esc(DAYS[x-1][0])}</div>`).join("")||"<span class=mute>None scheduled in Month 1.</span>";
+return `<h1>Today</h1><p class="mute">${DN[D(t).getDay()]} ${t}. Stage ${S.stage}: ${esc(STAGES[S.stage-1][0].slice(2))}. Month ${Math.max(1,Math.ceil(n/30))}, week ${Math.max(1,Math.ceil(n/7))}.</p>
+<div class="card today">${n>=1&&n<=28?`<h3>Day ${n}: ${esc(DAYS[n-1][0])}</h3><p class="mute">Do the sessions below in order. When a session is done, tick it and enter the real hours.</p><div class="row"><b style="width:90px">Submit</b><span>${n%7==0||n==27?"Log your score in the Assessments tab and write 3 weak spots in the Journal.":"Commit and push today's folder to GitHub and add a one-line summary to the Journal."}</span></div><div class="row"><b style="width:90px">Check</b><span>${n%7==0||n==27?"Score against the rubric. Below 70% means revision, not promotion.":"Explain today's build aloud for 5 minutes without notes. Questions you can't answer go in the Journal."}</span></div>`:today}</div><div class="card"><h3>Do these in order</h3>${sessionsHtml(t)}</div>
+<div class="g"><div class="card"><div class="mute">Weekly hours</div><div class="big">${wd}/40</div>${bar(wd/40*100)}</div><div class="card"><div class="mute">Daily CS this week</div><div class="big">${csDays(t)}/7</div>${bar(csDays(t)/7*100)}</div>
+<div class="card"><div class="mute">Month 1 days completed</div><div class="big">${dd}/28</div>${bar(dd/28*100)}</div><div class="card"><div class="mute">Projects done</div><div class="big">${pd}/${PROJ.length}</div>${bar(pd/PROJ.length*100)}</div><div class="card"><div class="mute">CS units done</div><div class="big">${ud}/${CSU.length}</div>${bar(ud/CSU.length*100)}</div></div>
+<div class="card"><h3>Upcoming assessments</h3>${up}</div>
+<div class="card"><h3>AI policy for this stage</h3><p>Stages 1–2: attempt first, read the docs, debug before asking. Ask for explanations, not finished code. Weekly and monthly assessments are AI-free. Later stages: use AI for review, tests and security checks, and be able to explain every important part of what you ship.</p></div>
+<div class="card"><h3>Settings</h3><label>Start date <input type="date" value="${S.start}" onchange="S.start=this.value;save();render()"></label> <label>Current stage <select onchange="S.stage=+this.value;save();render()">${STAGES.map((s,i)=>`<option value="${i+1}" ${S.stage==i+1?"selected":""}>${esc(s[0])}</option>`).join("")}</select></label>
+<p class="mute">Day 1 must be a Monday so the day plans line up with the timetable.${D(S.start).getDay()!=1?" <b>Your start date is not a Monday.</b>":""}</p><p class="mute">Stages change only when you change them here, after passing the stage gate. Progress is stored in this browser on this device. It does not sync across devices; use Export below to back it up.</p>
+<button class="btn" onclick="exp()">Export backup</button> <input type="file" accept=".json" onchange="imp(this.files[0])"></div>`}
+function exp(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="engineer-log-backup.json";a.click()}
+function imp(f){if(!f)return;f.text().then(t=>{Object.assign(S,JSON.parse(t));save();render()})}
+function roadmap(){return `<h1>Five-year roadmap</h1><p class="mute">Stages advance on assessment results, not on the calendar. Section names are from memory and were not checked against the live sites; if a heading differs, follow the topic named here.</p>`+STAGES.map((s,i)=>`<details ${i+1==S.stage?"open":""}><summary>${esc(s[0])} <span class="tag">${s[1]}</span></summary><div><p><b>Objective:</b> ${esc(s[2])}</p><p><b>Materials:</b> ${esc(s[3])}</p><p><b>Projects:</b> ${esc(s[4])}</p><p><b>Exit criteria:</b> ${esc(s[5])}</p><p><b>Career:</b> ${esc(s[6])}</p><h3>Study order</h3>${BLOCKS[i].map(b=>`<div class="row"><b style="width:100px">${esc(b[0])}</b><span style="flex:1"><b>${esc(b[1])}</b><br><span class="mute">${esc(b[2])}</span></span></div>`).join("")}</div></details>`).join("")}
+function schedule(){const ds=vdate;const wk=wkDates(ds);return `<h1>Schedule</h1><p><input type="date" value="${ds}" onchange="vdate=this.value;render()"> <span class="mute">${DN[D(ds).getDay()]}. Week total ${weekHours(ds)}h of 40.</span></p><div class="card">${sessionsHtml(ds)}</div>
+<h2>Weekly timetable</h2><div class="card">${[1,2,3,4,5,6,0].map(d=>`<div class="row"><b style="width:90px">${DN[d].slice(0,3)}</b><span>${TT[d].map(([c,h])=>h+"h "+esc(sLabel(c))).join(" · ")}</span><span class="mute">${TT[d].reduce((a,b)=>a+b[1],0)}h</span></div>`).join("")}<p class="mute">Totals: CS 7, main 8, projects 12, secondary 5, Linux/Git/Docker 3, docs 3, review 2 = 40. Sunday is the light day.</p></div>
+<h2>Month 1 plan</h2><p><select onchange="pday=+this.value;render()">${DAYS.map((d,i)=>`<option value="${i+1}" ${(pday||Math.min(28,Math.max(1,dayNo(iso(new Date())))))==i+1?"selected":""}>Day ${i+1}: ${esc(d[0])}</option>`).join("")}</select></p><div class="card">${planHtml(pday||Math.min(28,Math.max(1,dayNo(iso(new Date())))))}</div>`}
+function cs(){const t=iso(new Date());return `<h1>Computer Science</h1><div class="card"><div class="big">${csDays(t)}/7</div><span class="mute">CS hours logged this week (tick the CS session in the schedule). Default hour: 10 min review, 35 min new concept, 15 min exercise or explanation from memory.</span>${bar(csDays(t)/7*100)}</div>`+CSU.map((u,i)=>`<details><summary>${esc(u[0])} <span class="tag">${u[1]}</span> <span class="tag">${S.units[i]||"Not started"}</span></summary><div><p><b>Resource:</b> ${esc(u[2])}</p><p><select onchange="S.units[${i}]=this.value;save();render()">${["Not started","In progress","Done"].map(s=>`<option ${(S.units[i]||"Not started")==s?"selected":""}>${s}</option>`).join("")}</select></p><textarea placeholder="Notes, exercises done, explanation in your own words" onchange="S.units['n${i}']=this.value;save()">${esc(S.units["n"+i]||"")}</textarea></div></details>`).join("")}
+function res(){return `<h1>Resource library</h1><p class="mute">Approved materials only. Assign them when prerequisites are met. Links are as given in your brief and were not checked from here.</p><div class="card">${RES.map((r,i)=>`<div class="row"><b style="flex:1 1 220px">${r[2]?`<a href="${r[2]}" target="_blank" rel="noopener">${esc(r[0])}</a>`:esc(r[0])}</b><span class="tag">${r[1]}</span><span style="flex:1 1 200px" class="mute">${esc(r[3])}</span><select onchange="S.units['r${i}']=this.value;save()">${["Not started","In progress","Done"].map(s=>`<option ${(S.units["r"+i]||"Not started")==s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")}</div>`}
+function proj(){return `<h1>Projects</h1><p class="mute">${PROJ.length} projects. Each project needs tests, a README, and a short explanation of your design before it counts as Done.</p><p>${["All",...Object.keys(TIER)].map(k=>`<button class="btn" style="margin:0 4px 4px 0;${cat==k?"":"opacity:.55"}" onclick="cat='${k}';render()">${k=="All"?"All":TIER[k]}</button>`).join("")}</p>`+PROJ.map((p,i)=>({p,i})).filter(x=>cat=="All"||x.p[1]==cat).map(({p,i})=>{const v=S.proj[i]||{};return `<details><summary>${i+1}. ${esc(p[0])} <span class="tag">${TIER[p[1]]}</span> <span class="tag">${v.s||"Not started"}</span></summary><div><p class="mute">Technologies: ${esc(p[2])}</p><p><select onchange="pu(${i},'s',this.value)">${["Not started","In progress","Done"].map(s=>`<option ${(v.s||"Not started")==s?"selected":""}>${s}</option>`).join("")}</select></p><p><input placeholder="GitHub link" value="${esc(v.g||"")}" onchange="pu(${i},'g',this.value)"> <input placeholder="Deployment link" value="${esc(v.d||"")}" onchange="pu(${i},'d',this.value)"></p><textarea placeholder="Objectives, tasks, completion criteria" onchange="pu(${i},'n',this.value)">${esc(v.n||"")}</textarea></div></details>`}).join("")}
+function pu(i,k,v){S.proj[i]=S.proj[i]||{};S.proj[i][k]=v;save();if(k=="s")render()}
+const W={t:25,i:30,p:20,c:15,e:10};
+function assess(){const rows=S.scores.map((s,i)=>`<div class="row"><b>${s.date}</b> ${esc(s.name)} <span class="tag">${esc(s.type)}</span><b style="margin-left:auto;color:${s.total>=70?"var(--acc)":"var(--warn)"}">${s.total.toFixed(1)}% ${s.total>=70?"pass":"revise"}</b></div>`).join("")||'<p class="mute">No scores yet. Take Assessment 1 on Day 7.</p>';
+return `<h1>Assessment centre</h1><div class="card"><h3>Record a score</h3><p class="mute">Weights: understanding 25, independent implementation 30, problem-solving 20, code quality and testing 15, explanation 10. Pass mark 70. A fail means revision and new exercises before moving on.</p>
+<p><input id="an" placeholder="Name (e.g. Assessment 1)"> <select id="at">${["Weekly","Monthly","Quarterly","Stage exam","Quiz","Programming","SQL","Algorithms","CS exam","Project review"].map(x=>`<option>${x}</option>`).join("")}</select></p>
+<p>${[["t","Understanding"],["i","Implementation"],["p","Problem-solving"],["c","Code quality"],["e","Explanation"]].map(([k,l])=>`<label>${l} <input type="number" id="s${k}" min="0" max="100"></label> `).join("")}</p><button class="btn" onclick="addScore()">Save score</button></div><div class="card">${rows}</div>`}
+function addScore(){const g=k=>Math.min(100,Math.max(0,+$("#s"+k).value||0));const total=Object.keys(W).reduce((a,k)=>a+g(k)*W[k]/100,0);S.scores.push({date:iso(new Date()),name:$("#an").value||"Assessment",type:$("#at").value,total});save();render()}
+function career(){return `<h1>Career tracker</h1><div class="card"><h3>Milestones</h3>${CAREER.map((c,i)=>`<div class="row"><input type="checkbox" ${S.career[i]?"checked":""} onchange="S.career[${i}]=this.checked;save()"> ${esc(c)}</div>`).join("")}<p class="mute">Start applying after Stage 3 exit evidence. Freelance and contract work can start earlier. No salary or job is guaranteed.</p></div>
+<div class="card"><h3>Applications</h3><p><input id="ac" placeholder="Company"> <input id="ar" placeholder="Role"> <select id="am">${["Nigerian employment","African remote","International remote","Freelance","Contract"].map(x=>`<option>${x}</option>`).join("")}</select> <button class="btn" onclick="S.apps.push({d:iso(new Date()),c:$('#ac').value,r:$('#ar').value,m:$('#am').value,s:'Applied'});save();render()">Add</button></p>${S.apps.map((a,i)=>`<div class="row">${a.d} <b>${esc(a.c)}</b> ${esc(a.r)} <span class="tag">${esc(a.m)}</span><select style="margin-left:auto" onchange="S.apps[${i}].s=this.value;save()">${["Applied","Screening","Interview","Offer","Rejected"].map(s=>`<option ${a.s==s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")||'<span class="mute">No applications logged.</span>'}</div>`}
+function review(){const t=iso(new Date());const F=[["topics","Completed topics"],["projects","Projects progressed"],["hard","Difficulties"],["lessons","Lessons learned"],["revise","Areas needing revision"],["next","Next week's goals"]];
+return `<h1>Weekly review</h1><div class="card"><p>This week: <b>${weekHours(t)}h</b> logged, <b>${csDays(t)}/7</b> CS days.</p>${F.map(([k,l])=>`<p><label>${l}<textarea id="r${k}"></textarea></label></p>`).join("")}<button class="btn" onclick="addRev()">Save review</button></div>`+S.reviews.slice().reverse().map(r=>`<details><summary>Week of ${r.w}: ${r.h}h</summary><div>${F.map(([k,l])=>`<p><b>${l}:</b> ${esc(r[k])}</p>`).join("")}</div></details>`).join("")}
+function addRev(){const t=iso(new Date());const r={w:wkDates(t)[0],h:weekHours(t)};["topics","projects","hard","lessons","revise","next"].forEach(k=>r[k]=$("#r"+k).value);S.reviews.push(r);save();render()}
+function analytics(){const t=iso(new Date());const ws=[...Array(8)].map((_,i)=>{const d=D(t);d.setDate(d.getDate()-7*(7-i));const w=wkDates(iso(d));return[w[0].slice(5),weekHours(iso(d))]});const mx=Math.max(40,...ws.map(x=>x[1]));
+const m=new Date().toISOString().slice(0,7);const mh=Object.keys(S.hrs).filter(k=>k.startsWith(m)).reduce((a,k)=>a+hoursOn(k),0);
+return `<h1>Analytics</h1><div class="card"><h3>Weekly study hours (last 8 weeks)</h3><div class="col">${ws.map(w=>`<div><i style="height:${w[1]/mx*90}px"></i>${w[1]}<br>${w[0]}</div>`).join("")}</div></div><div class="g"><div class="card"><div class="mute">Hours this month</div><div class="big">${mh}</div></div><div class="card"><div class="mute">CS units done</div><div class="big">${CSU.filter((_,i)=>S.units[i]=="Done").length}/${CSU.length}</div></div><div class="card"><div class="mute">Projects done</div><div class="big">${PROJ.filter((_,i)=>(S.proj[i]||{}).s=="Done").length}/${PROJ.length}</div></div><div class="card"><div class="mute">Average assessment</div><div class="big">${S.scores.length?(S.scores.reduce((a,b)=>a+b.total,0)/S.scores.length).toFixed(0)+"%":"none"}</div></div></div>`}
+function journal(){return `<h1>Learning journal</h1><div class="card"><p><input id="jt" placeholder="Title" style="width:60%"> <select id="jk">${["Note","Explanation","Hard concept","Debugging lesson","Question","Reflection"].map(x=>`<option>${x}</option>`).join("")}</select></p><textarea id="jb" placeholder="Write in your own words"></textarea><p><button class="btn" onclick="S.journal.push({d:iso(new Date()),t:$('#jt').value,k:$('#jk').value,b:$('#jb').value});save();render()">Save entry</button></p></div>`+S.journal.slice().reverse().map(j=>`<details><summary>${j.d}: ${esc(j.t||"Untitled")} <span class="tag">${j.k}</span></summary><div style="white-space:pre-wrap">${esc(j.b)}</div></details>`).join("")}
+const MIT=[["Mathematics for Computer Science","6.042J","M3–6","Proofs, induction, counting, graphs, probability"],["Introduction to Algorithms","6.006","M8–12","Problem sets and exams; pair with CLRS ch2–4, 6–8"],["Software Construction","6.031","M13–16","Specifications, testing, abstract data types, concurrency"],["Computation Structures","6.004","M19–24","Digital logic to a working CPU; pair with CSAPP ch1–3"],["Computer System Engineering","6.033","M26–30","Systems design, networking, security"],["Operating System Engineering","6.1810 (was 6.828)","M29–34","xv6 labs in C"],["Automata, Computability, Complexity","6.045J","M33–38","Pair with Sipser"],["Distributed Systems","6.5840 (was 6.824)","M37–46","Labs in Go: MapReduce, Raft, key/value store"],["Design and Analysis of Algorithms","6.046J","M39–48","Advanced algorithms"],["Linear Algebra","18.06","M40–44","Strang lectures and problem sets"]];
+function mit(){return `<h1>MIT benchmark</h1><div class="card"><p>These are the MIT courses that match your plan, from OpenCourseWare (ocw.mit.edu). Watching lectures does not count. A course counts as done when you have finished the problem sets and labs without AI, and passed the past exams closed-book at <b>80% or more</b>.</p><p class="mute">Course numbers have been renamed over the years. If a number doesn't match, search the title on OCW. I did not check these against the live site.</p></div>`+MIT.map((c,i)=>`<details><summary>${esc(c[0])} <span class="tag">${esc(c[1])}</span> <span class="tag">${c[2]}</span> <span class="tag">${S.units["m"+i]||"Not started"}</span></summary><div><p>${esc(c[3])}</p><p><select onchange="S.units['m${i}']=this.value;save();render()">${["Not started","In progress","Done"].map(x=>`<option ${(S.units["m"+i]||"Not started")==x?"selected":""}>${x}</option>`).join("")}</select> <label>Exam score % <input type="number" min="0" max="100" value="${S.units["ms"+i]??""}" onchange="S.units['ms${i}']=this.value;save()"></label></p><textarea placeholder="Problem sets done, labs done, weak topics" onchange="S.units['mn${i}']=this.value;save()">${esc(S.units["mn"+i]||"")}</textarea></div></details>`).join("")}
+const V={dash,roadmap,schedule,cs,res,proj,assess,mit,career,review,analytics,journal};
+const NAMES={dash:"Today",roadmap:"Roadmap",schedule:"Schedule",cs:"Computer Science",res:"Resources",proj:"Projects",assess:"Assessments",mit:"MIT benchmark",career:"Career",review:"Weekly review",analytics:"Analytics",journal:"Journal"};
+function render(){const y=scrollY;$("#nav").innerHTML="<b>engineer.log</b>"+Object.keys(V).map(k=>`<button class="${k==view?"on":""}" onclick="view='${k}';render();scrollTo(0,0)">${NAMES[k]}</button>`).join("");$("#main").innerHTML=V[view]();scrollTo(0,y)}
+render();
+<\/script></body></html>
+</script>
+
   <footer>built for one person, checked daily — not for anyone else to grade</footer>
 </div>
 
@@ -993,48 +1218,17 @@
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const DAYS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
-// ---- Picked from the engineer.log stack plan ----
-const PLAN_START = new Date(2026, 9, 20); // Oct 20, 2026 = week 1
 const THEORY_ROT = {Mon:'Computer Science', Tue:'Mathematics', Wed:'Software Engineering', Thu:'Computer Science', Fri:'Mathematics', Sat:'Software Engineering', Sun:'Review'};
-const STACK_PHASES = [
-  {tag:'Wk 1–3', from:1, to:3, title:'Python fundamentals',
-   goal:"Get comfortable with the basics by building small things straight away, not by watching tutorials.",
-   build:"calculator, number-guessing game, unit converter, small CLI programs. Git and Linux basics start here too.",
-   res:[['Python Official Tutorial (sections 1–4)','https://docs.python.org/3/tutorial/'],['Automate the Boring Stuff (ch. 1–6)','https://automatetheboringstuff.com/']]},
-  {tag:'Wk 4–6', from:4, to:6, title:'Practical Python, Git/Linux, automation',
-   goal:"Start thinking like a programmer and automate real things.",
-   build:"contact manager, expense tracker, file organizer, log analyzer.",
-   res:[['Automate the Boring Stuff (ch. 7–15)','https://automatetheboringstuff.com/'],['Pro Git (ch. 1–3)','https://git-scm.com/book/en/v2']]},
-  {tag:'Wk 7–8', from:7, to:8, title:'Web basics, APIs, scraping',
-   goal:"Understand URLs, HTTP, requests and responses before touching FastAPI.",
-   build:"website or job-listing scraper, API client, price tracker.",
-   res:[['MDN: HTTP overview','https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview'],['Requests docs','https://requests.readthedocs.io/']]},
-  {tag:'Wk 9–10', from:9, to:10, title:'Advanced Python, FastAPI intro, SQL basics',
-   goal:"Bridge from Python into backend engineering with one real API.",
-   build:"a small Task Management API: users, tasks, CRUD, validation, basic auth.",
-   res:[['FastAPI tutorial','https://fastapi.tiangolo.com/tutorial/'],['PostgreSQL Tutorial','https://www.postgresqltutorial.com/']]},
-  {tag:'Wk 10–16', from:10, to:16, title:'Backend: FastAPI + PostgreSQL',
-   goal:"Build the real thing: the Transport Management Platform backend.",
-   build:"customers, drivers, vehicles, bookings, rentals, roles, search, filtering, pagination. Do not wait for it to be perfect before starting the frontend.",
-   res:[['FastAPI docs','https://fastapi.tiangolo.com/'],['PostgreSQL docs','https://www.postgresql.org/docs/'],['SQLModel','https://sqlmodel.tiangolo.com/']]},
-  {tag:'Wk 13–22', from:13, to:22, title:'Frontend, overlapping the backend',
-   goal:"HTML, CSS and JavaScript, then TypeScript and React, wired to the API you are already building.",
-   build:"React + TypeScript → FastAPI → PostgreSQL: your first complete full-stack app (capstone #1).",
-   res:[['MDN Learn Web Development','https://developer.mozilla.org/en-US/docs/Learn'],['TypeScript Handbook','https://www.typescriptlang.org/docs/handbook/intro.html'],['React docs','https://react.dev/learn']]},
-  {tag:'Mo 6–9', from:23, to:39, title:'PHP + Laravel',
-   goal:"A second backend ecosystem, easier now that HTTP, REST, auth and SQL are familiar.",
-   build:"rebuild part of the transport platform: React → Laravel → PostgreSQL (capstone #2).",
-   res:[['Laravel Bootcamp','https://bootcamp.laravel.com/'],['Laravel docs','https://laravel.com/docs'],['PHP Manual','https://www.php.net/manual/en/']]},
-  {tag:'Mo 9–12', from:40, to:52, title:'Production engineering',
-   goal:"Make what you built production-like.",
-   build:"tests, Docker, CI/CD, logging, Redis caching and background jobs, deployed (capstone #3).",
-   res:[['The Twelve-Factor App','https://12factor.net/'],['Docker docs','https://docs.docker.com/'],['Refactoring.Guru: design patterns','https://refactoring.guru/design-patterns']]},
-  {tag:'Year 2', from:53, to:104, title:'Systems, OS, networking, distributed systems',
-   goal:"Use C to understand what is really happening under your code.",
-   build:"HTTP server, shell and memory allocator in C; a distributed job-processing system; start open source.",
-   res:[['Operating Systems: Three Easy Pieces','https://pages.cs.wisc.edu/~remzi/OSTEP/'],['Beej\'s Guide to Network Programming','https://beej.us/guide/bgnet/']]},
+const CODING_PHASES = [
+  {id:'s1', title:'Stage 1 — Foundations, automation, scraping', when:'Months 1–4', goal:'Python fluency, Git, Linux, APIs, scraping, SQLite, pytest.'},
+  {id:'s2', title:'Stage 2 — Backend engineering', when:'Months 5–9', goal:'FastAPI, SQL, PostgreSQL, Redis, auth, Docker, deployment.'},
+  {id:'s3', title:'Stage 3 — Frontend engineering', when:'Months 10–14', goal:'HTML, CSS, JavaScript, TypeScript, React, full stack. Start applying to junior roles here.'},
+  {id:'s4', title:'Stage 4 — PHP and Laravel', when:'Months 15–18', goal:'PHP, OOP, Composer, Laravel, queues, testing.'},
+  {id:'s5', title:'Stage 5 — Mobile engineering', when:'Months 19–22', goal:'React Native, Expo, native APIs, offline, deployment.'},
+  {id:'s6', title:'Stage 6 — Systems and advanced CS', when:'Months 23–36', goal:'C, Go, OS, networking, architecture, concurrency, distributed systems.'},
+  {id:'s7', title:'Stage 7 — Advanced and specialisation', when:'Years 4–5', goal:'Architecture, reliability, security, performance, open source.'},
 ];
-const STORE_KEYS = ['third-fast-day','fast-start-v3','vigil-day','evangelism-days','debt-target-v2','income-log','save-rate','checklist-state','sleep-log','acc-name','acc-week-checked','client-pipeline','app-log','book-log','cs-book-log','milestone-state','leet-log','code-log','habit-state','loan-log','apt-target','apt-log','body-log','french-log','french-level','masters-info','masters-deadlines'];
+const STORE_KEYS = ['fast-days','vigil-day','evangelism-days','debt-target-v2','income-log','save-rate','checklist-state','sleep-log','acc-name','acc-week-checked','client-pipeline','app-log','book-log','cs-book-log','milestone-state','leet-log','code-log','theory-log','leet-hours','laptop-target','coding-phase','agency-skills','habit-state','loan-log','apt-target','apt-log','body-log','french-log','french-level','masters-info','masters-deadlines'];
 
 // ---- Tabs ----
 document.querySelectorAll('#tabs button').forEach(btn=>{
@@ -1043,8 +1237,20 @@ document.querySelectorAll('#tabs button').forEach(btn=>{
     document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    const isElog = btn.dataset.view === 'elog';
+    document.querySelector('.wrap').style.maxWidth = isElog ? '1280px' : '';
+    if(isElog) loadElog();
   });
 });
+
+// engineer.log lives in its own frame so its styles and code stay separate from the dashboard
+let elogLoaded = false;
+function loadElog(){
+  if(elogLoaded) return;
+  elogLoaded = true;
+  const raw = document.getElementById('elogSrc').textContent;
+  document.getElementById('elogFrame').srcdoc = raw.split('<' + '\\/script>').join('<' + '/script>');
+}
 
 // ---- Storage helpers (window.storage in the chat preview, localStorage when published) ----
 async function getStore(key, fallback){
@@ -1065,8 +1271,7 @@ async function setStore(key, value){
 }
 
 // ---- State ----
-let fastStart = -6; // hour the 18h fast starts (0 = midnight, -6 = 6 PM the night before)
-const FAST_HOURS = 18;
+let fastDays = []; // 4 fasting days a week, no time bound
 let vigilDay = 'Friday';
 let evangDays = [];
 let debtTarget = 2500000;
@@ -1083,6 +1288,11 @@ let csBookLog = [];
 let milestoneState = {};
 let leetLog = {};
 let codeLog = {};
+let theoryLog = {};
+let leetHoursLog = {};
+let laptopTarget = 450000;
+let codingPhase = 's1';
+let agencySkills = {};
 let habitState = {};
 let loanLog = [];
 let aptTarget = 0;
@@ -1090,14 +1300,15 @@ let aptLog = [];
 let bodyLog = [];
 let frenchLog = {};
 let frenchLevel = 'A1';
-let mastersInfo = {name:'', start:'', hours:''};
+let mastersInfo = {name:'', start:'2027', hours:''};
 let mastersDeadlines = [];
 
 const CHECKLIST_ITEMS = [
   {id:'retainer', text:'Pushed retainer conversion with at least 1 client this week'},
-  {id:'python', text:'Hit 4h coding every day'},
+  {id:'python', text:'40h logged this week (coding + SE / CS + LeetCode)'},
   {id:'leetcode', text:'LeetCode done every day'},
-  {id:'secsmaths', text:'SE / CS / Maths 1h done every day'},
+  {id:'prayer', text:'Prayer & Bible study done every day'},
+  {id:'fasts', text:'4 fasts kept this week'},
   {id:'training', text:'3 training sessions logged'},
   {id:'reflection', text:'Sunday 10-minute reflection done'},
   {id:'income', text:"This month's income logged in the Money tab"},
@@ -1105,21 +1316,22 @@ const CHECKLIST_ITEMS = [
 
 const MILESTONE_ITEMS = [
   {id:'debt', text:'Loans cleared (₦2.5m) by end of March'},
-  {id:'laptop', text:'New laptop bought (by end of January)'},
+  {id:'laptop', text:'Good laptop bought (March 2027)'},
   {id:'apartment', text:'Apartment rented (April 2027)'},
-  {id:'license', text:'Driving license obtained'},
-  {id:'capstone1', text:'Capstone #1 live: transport platform (React/TS + FastAPI + PostgreSQL)'},
+  {id:'masters', text:'Masters enrollment started (2027)'},
+  {id:'python', text:'Python phase complete'},
+  {id:'scrape', text:'Scraping & automation projects built'},
+  {id:'driving', text:'Driving lessons started (August 2027)'},
+  {id:'backend', text:'First FastAPI back-end deployed (Stage 2)'},
   {id:'applying', text:'Started applying for remote roles'},
-  {id:'masters', text:'Masters enrollment started'},
-  {id:'capstone2', text:'Capstone #2 live: Laravel rebuild of the platform'},
+  {id:'license', text:'Driving license obtained'},
   {id:'retainers8', text:'8+ active retainer clients'},
-  {id:'capstone3', text:'Capstone #3 live: platform production-ready (Docker, CI/CD, Redis)'},
   {id:'job', text:'Remote role landed'},
   {id:'networth', text:'Net worth ₦3.5m+ reached'},
 ];
 
 async function loadState(){
-  fastStart = await getStore('fast-start-v3', -6);
+  fastDays = await getStore('fast-days', []);
   vigilDay = await getStore('vigil-day', 'Friday');
   evangDays = await getStore('evangelism-days', []);
   debtTarget = await getStore('debt-target-v2', 2500000);
@@ -1165,6 +1377,12 @@ async function loadState(){
   milestoneState = await getStore('milestone-state', {});
   leetLog = await getStore('leet-log', {});
   codeLog = await getStore('code-log', {});
+  theoryLog = await getStore('theory-log', {});
+  leetHoursLog = await getStore('leet-hours', {});
+  laptopTarget = await getStore('laptop-target', 450000);
+  agencySkills = await getStore('agency-skills', {});
+  codingPhase = await getStore('coding-phase', 's1');
+  if(!CODING_PHASES.some(p=>p.id === codingPhase)) codingPhase = 's1';
   habitState = await getStore('habit-state', {});
   loanLog = await getStore('loan-log', []);
   aptTarget = await getStore('apt-target', 0);
@@ -1172,7 +1390,7 @@ async function loadState(){
   bodyLog = await getStore('body-log', []);
   frenchLog = await getStore('french-log', {});
   frenchLevel = await getStore('french-level', 'A1');
-  mastersInfo = await getStore('masters-info', {name:'', start:'', hours:''});
+  mastersInfo = await getStore('masters-info', {name:'', start:'2027', hours:''});
   mastersDeadlines = await getStore('masters-deadlines', []);
 }
 
@@ -1193,8 +1411,6 @@ function setupVigilDaySelect(){
     renderAll();
   });
 }
-
-// ---- Today tab ----
 
 function setupEvangPicker(){
   const box = document.getElementById('evangDays');
@@ -1218,38 +1434,29 @@ function setupEvangPicker(){
   });
 }
 
-// The 18h fast runs every day
-function isEveningFastDay(dayName){
-  return true;
+// Fasting: 4 days a week, no fixed hours
+function isFastDay(dayName){
+  return fastDays.includes(dayName);
 }
-
-// 18-hour fast: breaks FAST_HOURS after it starts
-function fmtClock(h){
-  const hh = ((h % 24) + 24) % 24;
-  const suffix = hh >= 12 ? 'PM' : 'AM';
-  const h12 = hh % 12 === 0 ? 12 : hh % 12;
-  return h12 + ':00 ' + suffix;
-}
-function fastBreakHour(){ return fastStart + FAST_HOURS; }
-function updateFastNote(){
-  document.getElementById('fastBreakNote').textContent = '→ breaks at ' + fmtClock(fastBreakHour());
-}
-function setupFastStartSelect(){
-  const sel = document.getElementById('fastStart');
-  sel.innerHTML = '';
-  [-6,-5,-4,-3,-2,-1,0,1,2].forEach(h=>{
-    const opt = document.createElement('option');
-    opt.value = h;
-    opt.textContent = fmtClock(h) + (h < 0 ? ' (night before)' : '');
-    if(h === fastStart) opt.selected = true;
-    sel.appendChild(opt);
-  });
-  updateFastNote();
-  sel.addEventListener('change', async ()=>{
-    fastStart = parseInt(sel.value);
-    await setStore('fast-start-v3', fastStart);
-    updateFastNote();
-    renderAll();
+function setupFastPicker(){
+  const box = document.getElementById('fastDaysPicker');
+  box.innerHTML = '';
+  DAYS.forEach(d=>{
+    const chip = document.createElement('div');
+    chip.className = 'day-chip fast' + (fastDays.includes(d) ? ' on' : '');
+    chip.textContent = DAYS_SHORT[DAYS.indexOf(d)];
+    chip.addEventListener('click', async ()=>{
+      if(fastDays.includes(d)){
+        fastDays = fastDays.filter(x=>x!==d);
+      } else {
+        if(fastDays.length >= 4) fastDays.shift();
+        fastDays.push(d);
+      }
+      await setStore('fast-days', fastDays);
+      setupFastPicker();
+      renderAll();
+    });
+    box.appendChild(chip);
   });
 }
 
@@ -1258,25 +1465,19 @@ function renderToday(){
   const dayName = DAYS[now.getDay()];
   document.getElementById('today-date').textContent = now.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
 
-  const evening = isEveningFastDay(dayName);
-  document.getElementById('breakTime').textContent = evening ? fmtClock(fastBreakHour()) : 'No fast';
-  document.getElementById('breakSub').textContent = evening ? (FAST_HOURS + 'h fast') : 'eat normally';
+  const fasting = isFastDay(dayName);
+  const fastSet = fastDays.length > 0;
+  document.getElementById('breakTime').textContent = !fastSet ? 'Not set' : (fasting ? 'Fasting' : 'No fast');
+  document.getElementById('breakSub').textContent = !fastSet ? 'pick your 4 fast days' : (fasting ? 'today is a fast day' : 'eat normally');
   document.getElementById('dayType').textContent = evangDays.includes(dayName) ? 'Evangelism day' : 'Study day';
-  document.getElementById('studyHours').textContent = '4h coding';
-  document.getElementById('theoryToday').textContent = '1h · ' + THEORY_ROT[DAYS_SHORT[now.getDay()]];
+  document.getElementById('studyHours').textContent = '3h coding + 1h LeetCode';
+  document.getElementById('theoryToday').textContent = '~1h45 · ' + THEORY_ROT[DAYS_SHORT[now.getDay()]];
 
-  // ring progress (only on fast days)
-  let pct = 0;
-  if(evening){
-    const nowFrac = now.getHours() + now.getMinutes()/60;
-    pct = ((nowFrac - fastStart) / FAST_HOURS) * 100;
-    pct = Math.max(0, Math.min(100, pct));
-  }
   const ring = document.getElementById('fastRing');
-  ring.style.background = `conic-gradient(var(--gold) ${pct}%, var(--panel2) ${pct}%)`;
+  ring.style.background = fasting ? 'var(--gold)' : 'var(--panel2)';
 
   // deadlines
-  const laptopDeadline = new Date(2027, 0, 31); // Jan 31 2027
+  const laptopDeadline = new Date(2027, 2, 31); // Mar 31 2027
   const debtDeadline = new Date(2027, 2, 31); // Mar 31 2027
   const msDay = 1000*60*60*24;
   const laptopDays = Math.ceil((laptopDeadline - now)/msDay);
@@ -1287,7 +1488,7 @@ function renderToday(){
 
 function renderGoals(){
   const now = new Date();
-  const jobDeadline = new Date(2027, 9, 20); // 12 months from Oct 20 2026
+  const jobDeadline = new Date(2027, 11, 4); // 12 months from Dec 4 2026
   const msDay = 1000*60*60*24;
   const jobDays = Math.ceil((jobDeadline - now)/msDay);
   document.getElementById('jobTargetDate').textContent = jobDeadline.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
@@ -1494,7 +1695,10 @@ function fmtNaira(n){
 function renderMoney(){
   document.getElementById('debtTargetCell').textContent = fmtNaira(debtTarget);
   document.getElementById('debtNeedCell').textContent = '~' + fmtNaira(Math.round(debtTarget/6));
-  document.getElementById('comboNeedCell').innerHTML = '<b>~' + fmtNaira(Math.round(debtTarget/6 + 450000/3)) + '</b>';
+  document.getElementById('comboNeedCell').innerHTML = '<b>~' + fmtNaira(Math.round(debtTarget/6 + laptopTarget/4)) + '</b>';
+  document.getElementById('laptopTargetCell').textContent = '~' + fmtNaira(laptopTarget);
+  document.getElementById('laptopNeedCell').textContent = '~' + fmtNaira(Math.round(laptopTarget/4));
+  document.getElementById('laptopInput').value = laptopTarget;
   renderLoan();
   renderApartment();
   document.getElementById('debtInput').value = debtTarget;
@@ -1521,7 +1725,7 @@ function renderMoney(){
   });
 
   // bars vs target
-  const target = Math.round(debtTarget/6 + 450000/3); // Nov–Jan: loans ÷ 6 + laptop ÷ 3
+  const target = Math.round(debtTarget/6 + laptopTarget/4); // Dec–Mar: loans ÷ 6 + laptop ÷ 4
   const barsEl = document.getElementById('incomeBars');
   barsEl.innerHTML = '';
   incomeLog.forEach(entry=>{
@@ -1540,6 +1744,12 @@ document.getElementById('recalcBtn').addEventListener('click', async ()=>{
   const val = parseInt(document.getElementById('debtInput').value) || debtTarget;
   debtTarget = val;
   await setStore('debt-target-v2', debtTarget);
+  renderMoney();
+});
+
+document.getElementById('setLaptopBtn').addEventListener('click', async ()=>{
+  laptopTarget = parseInt(document.getElementById('laptopInput').value) || laptopTarget;
+  await setStore('laptop-target', laptopTarget);
   renderMoney();
 });
 
@@ -1568,20 +1778,21 @@ function renderWeekly(){
   body.innerHTML = '';
   const order = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
   order.forEach(d=>{
-    const evening = isEveningFastDay(d);
+    const fasting = isFastDay(d);
     const isEvang = evangDays.includes(d);
     const isSunday = d === 'Sunday';
     const isVigil = d === vigilDay;
     const tr = document.createElement('tr');
     if(d === todayName) tr.classList.add('today-col');
     const rot = THEORY_ROT[DAYS_SHORT[DAYS.indexOf(d)]];
-    const study = '4h coding + LeetCode + 1h ' + rot + (isSunday ? ' + 10min review' : '');
-    let ministry = isSunday ? 'Church / rest' : 'Prayer &amp; study, audio teachings';
+    const study = '3h coding + 1h LeetCode + ~1h45 ' + rot + (isSunday ? ' + 10min review' : '');
+    let ministry = isSunday ? 'Church / rest + prayer &amp; Bible study' : 'Prayer &amp; Bible study, 3 Bible audio teachings';
+    if(isEvang) ministry += ' + Evangelism';
     if(isVigil) ministry += ' + Vigil';
     const bodyRow = isSunday ? 'Rest' : (isEvang ? 'Walk + audio' : 'Lift 45min or walk');
     tr.innerHTML = `
       <td>${DAYS_SHORT[DAYS.indexOf(d)]}</td>
-      <td>${evening ? fmtClock(fastBreakHour()) : 'No fast'}</td>
+      <td>${fasting ? 'Fast' : '—'}</td>
       <td>${ministry}</td>
       <td>${study}</td>
       <td>${bodyRow}</td>
@@ -1660,22 +1871,23 @@ const MONO = `style="font-family:'IBM Plex Mono',monospace;"`;
 
 // ---- Daily habits ----
 const HABITS = [
-  {id:'coding', text:'4h coding', short:'4h code', auto:true},
+  {id:'prayer', text:'Prayer & Bible study', short:'Prayer'},
+  {id:'audio', text:'3 Bible audio teachings', short:'Audio x3'},
+  {id:'coding', text:'3h coding', short:'3h code', auto:true},
   {id:'leetcode', text:'LeetCode', short:'LeetCode', auto:true},
-  {id:'secsmaths', text:'SE / CS / Maths 1h', short:'SE/CS/Maths'},
+  {id:'secsmaths', text:'SE / CS / Maths block', short:'SE/CS/Maths'},
   {id:'french', text:'French 10 min', short:'French', auto:true},
-  {id:'audio', text:'3 audio teachings', short:'Audio x3'},
-  {id:'fast', text:'Fast kept (18h)', short:'Fast', fastOnly:true},
+  {id:'fast', text:'Fast kept', short:'Fast', fastOnly:true},
 ];
 function habitDone(id, key){
-  if(id === 'coding') return Number(codeLog[key]||0) >= 4;
+  if(id === 'coding') return Number(codeLog[key]||0) >= 3;
   if(id === 'leetcode') return Number(leetLog[key]||0) >= 1;
   if(id === 'french') return Number(frenchLog[key]||0) >= 10;
   return !!(habitState[key] && habitState[key][id]);
 }
 function renderHabits(){
   const todayKey = iso(new Date());
-  const todayFast = isEveningFastDay(DAYS[new Date().getDay()]);
+  const todayFast = isFastDay(DAYS[new Date().getDay()]);
   const ul = document.getElementById('habitToday');
   ul.innerHTML = '';
   HABITS.forEach(h=>{
@@ -1706,7 +1918,7 @@ function renderHabits(){
       const d = new Date(k + 'T00:00:00');
       const cls = k===todayKey ? 'today-col' : '';
       const done = habitDone(h.id, k);
-      if(h.fastOnly && !isEveningFastDay(DAYS[d.getDay()]) && !done){
+      if(h.fastOnly && !isFastDay(DAYS[d.getDay()]) && !done){
         return `<td class="${cls}" style="color:var(--text-dimmer);">–</td>`;
       }
       applicable++;
@@ -1723,9 +1935,9 @@ function renderHabits(){
 function renderCode(){
   const key = iso(new Date());
   const today = Number(codeLog[key]||0);
-  document.getElementById('codeToday').textContent = fmtH(today) + ' / 4h';
-  document.getElementById('codeWeek').textContent = fmtH(sumLast(codeLog,7)) + ' / 28h';
-  document.getElementById('codeBars').innerHTML = progressBar('Today', fmtH(today) + ' / 4h', (today/4)*100);
+  document.getElementById('codeToday').textContent = fmtH(today) + ' / 3h';
+  document.getElementById('codeWeek').textContent = fmtH(sumLast(codeLog,7)) + ' / 21h';
+  document.getElementById('codeBars').innerHTML = progressBar('Today', fmtH(today) + ' / 3h', (today/3)*100);
   const logEl = document.getElementById('codeLogList');
   logEl.innerHTML = '';
   lastDays(7).forEach(k=>{
@@ -1740,6 +1952,7 @@ function renderCode(){
       delete codeLog[e.target.dataset.key];
       await setStore('code-log', codeLog);
       renderCode();
+      renderStudyWeek();
       renderHabits();
     });
   });
@@ -1752,7 +1965,57 @@ document.getElementById('addCodeBtn').addEventListener('click', async ()=>{
   await setStore('code-log', codeLog);
   document.getElementById('codeHours').value = '';
   renderCode();
+  renderStudyWeek();
   renderHabits();
+});
+
+// ---- Weekly study: coding + SE/CS + LeetCode = 40h ----
+function renderStudyWeek(){
+  const key = iso(new Date());
+  const code = sumLast(codeLog,7);
+  const theory = sumLast(theoryLog,7);
+  const lc = sumLast(leetHoursLog,7);
+  const total = code + theory + lc;
+  document.getElementById('theoryTodayLog').textContent = fmtH(Number(theoryLog[key]||0));
+  document.getElementById('codeWk').textContent = fmtH(code) + ' / 21h';
+  document.getElementById('theoryWeek').textContent = fmtH(theory) + ' / 12h';
+  document.getElementById('leetWk').textContent = fmtH(lc) + ' / 7h';
+  document.getElementById('weekTotal').textContent = fmtH(total) + ' / 40h';
+  document.getElementById('weekBars').innerHTML = progressBar('Coding + SE/CS + LeetCode, last 7 days', fmtH(total) + ' / 40h', (total/40)*100);
+  const logEl = document.getElementById('theoryLogList');
+  logEl.innerHTML = '';
+  lastDays(7).forEach(k=>{
+    if(!theoryLog[k]) return;
+    const row = document.createElement('div');
+    row.className = 'log-item';
+    row.innerHTML = `<span>${fmtDay(k)} — SE / CS / Maths</span><span ${MONO}>${fmtH(Number(theoryLog[k]))} <span ${DEL} data-key="${k}" class="delTheoryBtn">✕</span></span>`;
+    logEl.appendChild(row);
+  });
+  logEl.querySelectorAll('.delTheoryBtn').forEach(b=>{
+    b.addEventListener('click', async (e)=>{
+      delete theoryLog[e.target.dataset.key];
+      await setStore('theory-log', theoryLog);
+      renderStudyWeek();
+    });
+  });
+}
+document.getElementById('addTheoryBtn').addEventListener('click', async ()=>{
+  const h = parseFloat(document.getElementById('theoryHours').value);
+  if(!(h > 0)) return;
+  const key = iso(new Date());
+  theoryLog[key] = Number(theoryLog[key]||0) + h;
+  await setStore('theory-log', theoryLog);
+  document.getElementById('theoryHours').value = '';
+  renderStudyWeek();
+});
+document.getElementById('addLeetHoursBtn').addEventListener('click', async ()=>{
+  const h = parseFloat(document.getElementById('leetHours').value);
+  if(!(h > 0)) return;
+  const key = iso(new Date());
+  leetHoursLog[key] = Number(leetHoursLog[key]||0) + h;
+  await setStore('leet-hours', leetHoursLog);
+  document.getElementById('leetHours').value = '';
+  renderStudyWeek();
 });
 
 // ---- LeetCode ----
@@ -1947,41 +2210,94 @@ document.getElementById('addBodyBtn').addEventListener('click', async ()=>{
   renderBody();
 });
 
-// ---- Stack roadmap (from engineer.log) ----
-function wkDate(w){ return new Date(PLAN_START.getFullYear(), PLAN_START.getMonth(), PLAN_START.getDate() + (w-1)*7); }
-function fmtD(d, withYear){
-  return d.toLocaleDateString('en-GB', withYear ? {day:'numeric', month:'short', year:'numeric'} : {day:'numeric', month:'short'});
+// ---- Agency skills (December, free time) ----
+const AGENCY_SKILLS = [
+  {id:'wp', title:'WordPress',
+   links:[['Learn WordPress','https://learn.wordpress.org/'],['Theme handbook','https://developer.wordpress.org/themes/'],['LocalWP (local sites)','https://localwp.com/'],['WooCommerce docs','https://woocommerce.com/documentation/']],
+   items:[
+    'Set up a local WordPress site (LocalWP) to practise on without risk',
+    'Learn the dashboard: posts vs pages, menus, media library, users and roles',
+    'Install a block theme and customise header, footer and templates in the Site Editor',
+    'Build a 5-page business site (home, about, services, contact, blog) with a working contact form',
+    'Pick one page builder (e.g. Elementor) and rebuild one page with it',
+    'WooCommerce basics: products, shipping, payments, tax, then place a test order',
+    'Maintenance routine: updates, backups, security plugin, uptime check (feeds your WordPress maintenance offer)',
+    'Speed and SEO basics: caching, image compression, an SEO plugin, Google Search Console',
+    'Move a site from local to a live host, with domain, DNS and SSL basics',
+   ]},
+  {id:'shop', title:'Shopify',
+   links:[['Shopify Help Center','https://help.shopify.com/'],['Theme docs (Liquid)','https://shopify.dev/docs/storefronts/themes'],['Shopify Partners (free dev stores)','https://partners.shopify.com/']],
+   items:[
+    'Create a free development store through a Shopify Partners account',
+    'Add products with variants, collections and inventory',
+    'Customise a theme in the theme editor: sections, blocks, navigation',
+    'Set up payments, shipping, taxes and checkout, then place a test order',
+    'Add policy and legal pages; learn how a domain is connected',
+    'Try the types of apps clients ask for (reviews, email sign-up, upsells) and how to judge them',
+    'Intro to Liquid: edit one section and add one custom block',
+    'Client handoff: staff accounts and permissions, plus a short training doc',
+   ]},
+  {id:'pack', title:'Turn it into agency work',
+   links:[],
+   items:[
+    'Write a one-page offer for each: WordPress build, WordPress care plan, Shopify store setup (prices from the Noveltiq site)',
+    'Finish one demo site per platform for your portfolio',
+    'Name 3 existing or past clients who could use a WordPress care plan or a store',
+   ]},
+];
+function renderAgencySkills(){
+  const left = Math.max(0, Math.ceil((new Date(2026, 11, 31, 23, 59) - new Date())/(1000*60*60*24)));
+  document.getElementById('agencySkillsDesc').textContent = 'Free-time learning for client work — separate from the 40h study week. About 1h a day, or 3–4 longer sessions a week, is enough to cover the core of both by Dec 31 (' + (left > 0 ? left + ' days left' : 'December is over') + '). Build as you go: a practice site beats watching tutorials. Links are standard docs pages and have not been checked from here.';
+  const box = document.getElementById('agencySkills');
+  box.innerHTML = '';
+  AGENCY_SKILLS.forEach(g=>{
+    const done = g.items.filter((_,i)=>agencySkills[g.id + i]).length;
+    const wrap = document.createElement('div');
+    wrap.style.marginTop = '16px';
+    const links = g.links.length ? '<div style="font-size:12.5px;margin:4px 0 6px;">' + g.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener" style="color:var(--gold);">${l[0]}</a>`).join(' · ') + '</div>' : '';
+    wrap.innerHTML = `<h3 style="font-family:'Fraunces',serif;font-size:16px;margin:0 0 4px;">${g.title}</h3>${links}${progressBar('Done', done + ' / ' + g.items.length, (done/g.items.length)*100)}`;
+    const ul = document.createElement('ul');
+    ul.className = 'checklist';
+    g.items.forEach((text,i)=>{
+      const key = g.id + i;
+      const checked = !!agencySkills[key];
+      const li = document.createElement('li');
+      li.innerHTML = `<input type="checkbox" id="as-${key}" ${checked ? 'checked' : ''}><label for="as-${key}" class="${checked ? 'done' : ''}">${text}</label>`;
+      li.querySelector('input').addEventListener('change', async (e)=>{
+        agencySkills[key] = e.target.checked;
+        await setStore('agency-skills', agencySkills);
+        renderAgencySkills();
+      });
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+    box.appendChild(wrap);
+  });
 }
-function planWeek(){
-  const t = new Date();
-  const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-  return Math.floor((today - PLAN_START) / (1000*60*60*24*7)) + 1;
+
+// ---- Coding roadmap ----
+function phaseHtml(p){ return `<b>${p.title}</b> <span class="tag">${p.when}</span><br>${p.goal}`; }
+function setupCodingPhase(){
+  const sel = document.getElementById('codingPhase');
+  sel.innerHTML = '';
+  CODING_PHASES.forEach(p=>{
+    const o = document.createElement('option');
+    o.value = p.id; o.textContent = p.title;
+    if(p.id === codingPhase) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', async ()=>{
+    codingPhase = sel.value;
+    await setStore('coding-phase', codingPhase);
+    renderCodingRoadmap();
+  });
 }
-function stackPhaseHtml(p){
-  const start = wkDate(p.from);
-  const end = wkDate(p.to + 1);
-  end.setDate(end.getDate() - 1);
-  const links = p.res.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener" style="color:var(--gold);">${x[0]}</a>`).join(' · ');
-  return `<b>${p.title}</b> — ${fmtD(start)} – ${fmtD(end, true)}<br>${p.goal}<br><span style="color:var(--text-dimmer);">Build:</span> ${p.build}<br><span style="color:var(--text-dimmer);">Read / watch:</span> ${links}`;
-}
-function renderStack(){
-  const wk = planWeek();
-  document.getElementById('stackRoadmap').innerHTML = STACK_PHASES.map(p=>{
-    const now = wk >= p.from && wk <= p.to;
-    return `<div class="quarter"><span class="qtag">${p.tag}</span><div class="qbody">${stackPhaseHtml(p)}${now ? ' <span class="tag gold">now</span>' : ''}</div></div>`;
-  }).join('');
-  const nowEl = document.getElementById('stackNow');
-  const desc = document.getElementById('stackNowDesc');
-  if(wk < 1){
-    desc.textContent = 'Week 1 starts ' + fmtD(PLAN_START, true) + '.';
-    nowEl.innerHTML = '';
-    return;
-  }
-  const active = STACK_PHASES.filter(p=>wk >= p.from && wk <= p.to);
-  desc.textContent = 'Week ' + wk + ' of 104, from your engineer.log plan. Build more than you watch.';
-  nowEl.innerHTML = active.length
-    ? active.map(p=>`<div class="rule-block" style="border-left-color:var(--teal);margin-bottom:10px;">${stackPhaseHtml(p)}</div>`).join('')
-    : '<div style="font-size:13px;color:var(--text-dim);">Past the 2-year window — time for a new plan.</div>';
+function renderCodingRoadmap(){
+  document.getElementById('codingRoadmap').innerHTML = CODING_PHASES.map((p,i)=>
+    `<div class="quarter"><span class="qtag">Stage ${i+1}</span><div class="qbody">${phaseHtml(p)}${p.id === codingPhase ? ' <span class="tag gold">now</span>' : ''}</div></div>`
+  ).join('');
+  const cur = CODING_PHASES.find(p=>p.id === codingPhase);
+  document.getElementById('codingNow').innerHTML = cur ? `<div class="rule-block" style="border-left-color:var(--teal);margin-bottom:0;">${phaseHtml(cur)}</div>` : '';
 }
 
 // ---- Backup (copy / paste, since downloads are blocked on published pages) ----
@@ -2134,16 +2450,18 @@ function renderAll(){
   renderMilestones();
   renderHabits();
   renderCode();
+  renderStudyWeek();
   renderLeet();
   renderBody();
   renderFrench();
   renderMasters();
-  renderStack();
+  renderCodingRoadmap();
+  renderAgencySkills();
 }
 
 // ---- 2-year countdown ----
 function updateCountdown(){
-  const end = new Date(2028, 9, 20, 0, 0, 0); // Oct 20, 2028
+  const end = new Date(2028, 11, 4, 0, 0, 0); // Dec 4, 2028
   const now = new Date();
   const diff = end - now;
   if(diff <= 0){
@@ -2162,13 +2480,14 @@ function updateCountdown(){
 
 (async function init(){
   await loadState();
-  setupFastStartSelect();
+  setupFastPicker();
   setupVigilDaySelect();
   setupFrenchLevel();
+  setupCodingPhase();
   fillMastersInputs();
   setupEvangPicker();
   renderAll();
-  setInterval(()=>{ renderToday(); renderHabits(); renderCode(); renderLeet(); renderFrench(); renderMasters(); renderStack(); }, 60000);
+  setInterval(()=>{ renderToday(); renderHabits(); renderCode(); renderStudyWeek(); renderLeet(); renderFrench(); renderMasters(); renderCodingRoadmap(); }, 60000);
   updateCountdown();
   setInterval(updateCountdown, 1000);
 })();
