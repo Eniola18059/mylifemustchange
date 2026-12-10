@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Rule — Dec 4, 2026 → Dec 4, 2028</title>
+<title>The Rule — Dec 10, 2026 → Dec 10, 2028</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -272,7 +272,7 @@
 <div class="wrap">
 
   <header class="top">
-    <span class="eyebrow">The Rule &nbsp;·&nbsp; Dec 4, 2026 → Dec 4, 2028</span>
+    <span class="eyebrow">The Rule &nbsp;·&nbsp; Dec 10, 2026 → Dec 10, 2028</span>
     <h1 class="title">Ministry, money, and the work — in one place.</h1>
     <div class="subtitle">Not a document you'll rebuild for the sixth time. A dashboard you check.</div>
     <div class="cdown-row" id="cdownRow">
@@ -280,7 +280,7 @@
       <div class="cdown-unit"><span class="cdown-n" id="cd-h">—</span><span class="cdown-u">Hrs</span></div>
       <div class="cdown-unit"><span class="cdown-n" id="cd-m">—</span><span class="cdown-u">Min</span></div>
       <div class="cdown-unit"><span class="cdown-n" id="cd-s">—</span><span class="cdown-u">Sec</span></div>
-      <div class="cdown-label">until Dec 4, 2028</div>
+      <div class="cdown-label">until Dec 10, 2028</div>
     </div>
   </header>
 
@@ -321,7 +321,7 @@
       </div>
 
       <div style="margin-top:16px;">
-        <div style="font-size:13px;color:var(--text-dim);margin-bottom:6px;">Your 4 fasting days each week (tap to set):</div>
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:6px;">Your 3 fasting days each week (tap to set):</div>
         <div class="day-picker" id="fastDaysPicker"></div>
       </div>
       <div class="inline-config" style="margin-top:14px;">
@@ -353,7 +353,7 @@
 
     <div class="panel">
       <h2>Coding hours</h2>
-      <div class="desc">Target: about 3h every day (21h a week) building the current project and studying the current tech (build &gt; watch). Together with SE / CS and LeetCode this makes the 40h week. The loop: learn → build → get stuck → research → solve → improve → document. Log time as you finish a block — it adds to today's total.</div>
+      <div class="desc">Target: about 3h45 every day (26h a week) building the current project and studying the current tech (build &gt; watch). Together with SE / CS and LeetCode this makes the 40h week. The loop: learn → build → get stuck → research → solve → improve → document. Log time as you finish a block — it adds to today's total.</div>
       <div class="income-form">
         <input type="number" id="codeHours" placeholder="Hours" step="0.25" style="width:100px;">
         <button class="btn" id="addCodeBtn">Add to today</button>
@@ -365,8 +365,8 @@
     </div>
 
     <div class="panel">
-      <h2>Weekly study — 40h</h2>
-      <div class="desc">The weekly target is 40 hours across coding, SE / CS and LeetCode: about 21h coding, 12h SE / CS / Maths and 7h LeetCode. Coding and LeetCode time are logged in their own panels; log SE / CS / Maths time here. Totals look at the last 7 days.</div>
+      <h2>Coding week — 40h</h2>
+      <div class="desc">The coding week is 40 hours: coding, SE / CS / Maths and LeetCode together, split about 26h coding, 7h SE / CS / Maths (1h a day) and 7h LeetCode (1h a day). Coding and LeetCode time are logged in their own panels; log SE / CS / Maths time here. Totals look at the last 7 days.</div>
       <div class="income-form">
         <input type="number" id="theoryHours" placeholder="Hours" step="0.25" style="width:100px;">
         <button class="btn" id="addTheoryBtn">Add to today</button>
@@ -398,10 +398,11 @@
     </div>
 
     <div class="panel">
-      <h2>French</h2>
-      <div class="desc">10 minutes a day, every day — stack it into idle time. Log minutes as you do them; the streak counts consecutive days with 10+ minutes.</div>
+      <h2>French lesson</h2>
+      <div class="desc">One French lesson every day, at least 10 minutes — fit it into idle time. Log the minutes and what the lesson covered; the streak counts consecutive days with 10+ minutes.</div>
       <div class="income-form">
         <input type="number" id="frenchMin" placeholder="Minutes" min="1" step="1" style="width:100px;">
+        <input type="text" id="frenchNote" placeholder="Lesson / topic covered" style="flex:1;min-width:160px;">
         <button class="btn" id="addFrenchBtn">Add to today</button>
         <span style="font-size:13px;color:var(--text-dim);">Level:</span>
         <select id="frenchLevel"></select>
@@ -409,6 +410,36 @@
       <div class="fact-row" style="margin-top:10px;"><span class="k">Current streak</span><span class="v" id="frenchStreak">—</span></div>
       <div class="fact-row"><span class="k">Last 7 days</span><span class="v" id="frenchWeek">—</span></div>
       <div class="log-list" id="frenchLogList"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Agency outreach</h2>
+      <div class="desc">Reach out to 10 new businesses every day for the company, Monday to Saturday — Sunday is off. Expect about 2 hours for the 10, plus 20–30 minutes of follow-ups. The streak counts days you hit 10 (Sundays don't break it). When someone replies, add them to the pipeline on the Money tab.</div>
+      <div class="income-form">
+        <input type="number" id="outreachCount" placeholder="New businesses" min="1" step="1" style="width:110px;">
+        <input type="text" id="outreachNote" placeholder="Who / what (optional)" style="flex:1;min-width:160px;">
+        <button class="btn" id="addOutreachBtn">Add to today</button>
+      </div>
+      <div class="fact-row" style="margin-top:10px;"><span class="k">Today</span><span class="v" id="outreachToday">—</span></div>
+      <div class="fact-row"><span class="k">This week (Mon–Sat)</span><span class="v" id="outreachWeek">—</span></div>
+      <div class="fact-row"><span class="k">Current streak</span><span class="v" id="outreachStreak">—</span></div>
+      <div class="fact-row"><span class="k">Total contacted</span><span class="v" id="outreachTotal">—</span></div>
+      <div class="bars" id="outreachBars"></div>
+      <div class="desc" style="margin:18px 0 4px;">Follow-ups and results — log these as they happen. Most replies come on the second to fourth message, so follow-ups matter. Judge the numbers after 4 weeks.</div>
+      <div class="income-form" style="margin-top:6px;">
+        <select id="outreachResType">
+          <option value="follow">Follow-ups sent</option>
+          <option value="reply">Replies</option>
+          <option value="call">Calls booked</option>
+          <option value="proposal">Proposals sent</option>
+          <option value="closed">Clients closed</option>
+        </select>
+        <input type="number" id="outreachResCount" placeholder="How many" min="1" step="1" style="width:110px;">
+        <button class="btn" id="addOutreachResBtn">Log</button>
+      </div>
+      <div class="week-table-wrap" style="margin-top:12px;"><table class="week-table" id="outreachResTable" style="min-width:0;"></table></div>
+      <div id="outreachVerdict" style="margin-top:10px;font-size:13px;color:var(--text-dim);line-height:1.55;"></div>
+      <div class="log-list" id="outreachLogList"></div>
     </div>
 
     <div class="panel">
@@ -426,7 +457,7 @@
 
     <div class="panel">
       <h2>Accountability</h2>
-      <div class="desc">A second set of eyes on your Sunday and monthly review — self-tracking alone tends to soften under pressure.</div>
+      <div class="desc">A second set of eyes — a short daily report to her, plus your Sunday and monthly review. Self-tracking alone tends to soften under pressure.</div>
       <div class="income-form">
         <input type="text" id="accName" placeholder="Accountability partner's name" style="flex:1;min-width:180px;">
         <button class="btn small" id="saveAccBtn">Save</button>
@@ -437,6 +468,20 @@
           <label for="accCheckWeek" id="accLabelWeek">Reviewed this week with <span id="accNameShown">—</span></label>
         </li>
       </ul>
+      <div style="margin-top:16px;border-top:1px dashed var(--border);padding-top:14px;">
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:8px;line-height:1.55;">Daily report: add one win, one honest miss and tomorrow's fix, then tap Build &amp; copy and paste it into <span id="accNameAsk">your partner</span>'s WhatsApp. Ask her to question anything you missed, not just read it.</div>
+        <div class="income-form" style="margin-top:0;">
+          <input type="text" id="accWin" placeholder="One win today" style="flex:1;min-width:160px;">
+          <input type="text" id="accMiss" placeholder="One honest miss today" style="flex:1;min-width:160px;">
+          <input type="text" id="accFix" placeholder="Tomorrow's fix" style="flex:1;min-width:160px;">
+        </div>
+        <div class="income-form">
+          <button class="btn" id="buildReportBtn">Build &amp; copy today's report</button>
+          <button class="btn ghost small" id="copyReportBtn">Copy again</button>
+          <span id="reportStatus" style="font-size:12px;color:var(--text-dim);"></span>
+        </div>
+        <textarea id="reportText" rows="14" placeholder="Your report appears here. You can edit it before sending." style="width:100%;margin-top:10px;background:var(--panel2);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:8px 10px;border-radius:6px;"></textarea>
+      </div>
     </div>
   </div>
 
@@ -697,7 +742,7 @@
             <li>Pastoring + 3× weekly evangelism</li>
             <li>3 Bible audio teachings daily — stacked on walks/commute, not a separate block</li>
             <li>Prayer &amp; Bible study — daily</li>
-            <li>Fasting — 4 days a week, no fixed hours</li>
+            <li>Fasting — 3 days a week, no fixed hours</li>
           </ul>
         </div>
         <div class="pillar-card career">
@@ -705,9 +750,10 @@
           <h3>Career / Money</h3>
           <ul>
             <li>Your engineer.log stages: Python, automation &amp; scraping → FastAPI/PostgreSQL → React/TS → Laravel → mobile → systems (C/Go). The Coding tab holds the day-by-day plan</li>
-            <li>40h a week across coding, SE / CS and LeetCode — about 21h coding (3h a day, evangelism days included), 12h SE / CS / Maths and 7h LeetCode</li>
+            <li>40h a week across coding, SE / CS and LeetCode — about 26h coding (3h45 a day, evangelism days included), 7h SE / CS / Maths (1h a day) and 7h LeetCode (1h a day)</li>
             <li>LeetCode daily — a short, consistent block, not a weekend binge</li>
             <li>Year 1 ends production-ready; the longer systems track starts in Year 2 — expected, not a failure</li>
+            <li>Agency outreach: 10 new businesses every day, Monday to Saturday, plus follow-ups</li>
             <li>Agency work prioritized on lighter ministry days</li>
           </ul>
         </div>
@@ -727,10 +773,10 @@
             <li>Fasting, vigil, and evangelism are already the training — protect them, don't add on top</li>
             <li>10-minute written reflection, weekly</li>
             <li>Reading — 20 min/night, starting with <i>Deep Work</i></li>
-            <li>SE / CS / Maths — about 12h a week, counted inside the 40h study target</li>
-            <li>French (Duolingo) — 10 min/day</li>
+            <li>SE / CS / Maths — 1 hour a day (7h a week), counted inside the 40h study target</li>
+            <li>French lesson — daily, at least 10 min</li>
           </ul>
-          <div style="margin-top:10px;font-size:11.5px;color:var(--text-dimmer);">Stack French into any idle 10 minutes rather than a fixed slot, and keep SE/CS/Maths and reading as separate short blocks rather than merging them into the coding time.</div>
+          <div style="margin-top:10px;font-size:11.5px;color:var(--text-dimmer);">Fit the daily French lesson into idle time rather than a fixed slot, and keep SE/CS/Maths and reading as separate short blocks rather than merging them into the coding time.</div>
         </div>
         <div class="pillar-card" style="border-top-color:#8FC7B3;">
           <h3>Presentation</h3>
@@ -770,7 +816,7 @@
 
     <div class="panel">
       <h2>SE / CS / Maths — what the study block covers</h2>
-      <div class="desc">Refresh and deepen — you already have the CS degree. About 12h a week: Mon/Thu CS, Tue/Fri Maths, Wed/Sat SE, Sunday is review: go back over the week's notes.</div>
+      <div class="desc">Refresh and deepen — you already have the CS degree. 1 hour a day (7h a week): Mon/Thu CS, Tue/Fri Maths, Wed/Sat SE, Sunday is review: go back over the week's notes.</div>
       <div class="pillar-grid">
         <div class="pillar-card career">
           <h3>Computer Science — Mon &amp; Thu</h3>
@@ -834,7 +880,7 @@
         <div class="pillar-card mind" style="border-top-color:var(--wine);">
           <h3 style="font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;color:#D98A97;">Fast → eat flow</h3>
           <ul>
-            <li>Fast 4 days a week, with no fixed clock times — break the fast when your day allows</li>
+            <li>Fast 3 days a week, with no fixed clock times — break the fast when your day allows</li>
             <li>Break with protein + vegetables first, not carbs</li>
             <li>Protein at every meal (aim ~130–160g a day while losing weight), controlled carbs, vegetables freely — a modest deficit, not a feast</li>
             <li>On fast days: water and unsweetened tea or coffee; if focus crashes for work, break the fast rather than pushing through</li>
@@ -978,7 +1024,7 @@
           <ul>
             <li>Loans cleared and a good laptop bought by end of March, apartment rented in April — the financial reset happens here</li>
             <li>Masters (part-time, online) begins in 2027</li>
-            <li>Stage 1 (Python, automation, scraping) done by ~month 4 and Stage 2 (FastAPI/PostgreSQL backend) by ~month 9; fasting (4 days a week) and evangelism rhythm fully locked in</li>
+            <li>Stage 1 (Python, automation, scraping) done by ~month 4 and Stage 2 (FastAPI/PostgreSQL backend) by ~month 9; fasting (3 days a week) and evangelism rhythm fully locked in</li>
             <li>2–3 retainer clients signed, agency systems (deposit, testimonials, pipeline) running</li>
             <li>Net worth back to roughly ₦0 — not a loss, a reset</li>
           </ul>
@@ -1012,7 +1058,7 @@
     <div class="panel">
       <h2>Quarterly checkpoints</h2>
       <div class="desc">Eight quarters, three lanes: money, career, ministry/body.</div>
-      <div class="quarter"><span class="qtag">Q1</span><div class="qbody"><b>Dec '26–Feb '27</b> — 2+ retainer clients signed, income tracked weekly, loan repayment underway. Stage 1 of engineer.log: Python fundamentals, then scraping &amp; automation, at 40h a week. Fasting (4 days a week) and evangelism rhythm holding, training habit formed.</div></div>
+      <div class="quarter"><span class="qtag">Q1</span><div class="qbody"><b>Dec '26–Feb '27</b> — 2+ retainer clients signed, income tracked weekly, loan repayment underway. Stage 1 of engineer.log: Python fundamentals, then scraping &amp; automation, at 40h a week. Fasting (3 days a week) and evangelism rhythm holding, training habit formed.</div></div>
       <div class="quarter"><span class="qtag">Q2</span><div class="qbody"><b>Mar–May '27</b> — Loans cleared and a good laptop bought by end of March. Apartment rented in April. Stage 1 exit, then into Stage 2 (FastAPI + PostgreSQL). Masters begins this year — confirm the intake date. Reflection habit unbroken 60+ days.</div></div>
       <div class="quarter"><span class="qtag">Q3</span><div class="qbody"><b>Jun–Aug '27</b> — Stage 2: auth, Redis, Docker and a deployed backend with tests. Income floor stable at ₦400k+/mo. Driving lessons start in August.</div></div>
       <div class="quarter"><span class="qtag">Q4</span><div class="qbody"><b>Sep–Nov '27</b> — Stage 3: HTML/CSS, JavaScript, TypeScript, React. Main first-job application window opens at Stage 3 exit. Full year of training log.</div></div>
@@ -1140,9 +1186,9 @@ const PROJ=[["Command-line calculator","E","Python"],["Personal expense tracker"
 const TIER={E:"Learning exercise",I:"Intermediate",P:"Portfolio quality",M:"Major engineering",A:"Advanced systems"};
 const CAREER=["CV v1 written","LinkedIn profile complete","GitHub profile README and pinned repos","3 portfolio projects deployed with READMEs","First technical post published","Mock interview done (AI-free)","Coding assessment practice weekly","First open-source issue read and reproduced","Ready to apply: 3 deployed apps, tests, can explain every design choice"];
 const $=s=>document.querySelector(s);
-let S={start:"2026-12-04",stage:1,done:{},hrs:{},units:{},proj:{},scores:[],reviews:[],journal:[],career:{},apps:[]};
+let S={start:"2026-12-10",stage:1,done:{},hrs:{},units:{},proj:{},scores:[],reviews:[],journal:[],career:{},apps:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem("elog")||"{}"))}catch(e){}
-if(!S.startMoved){if(S.start==="2026-11-30")S.start="2026-12-04";S.startMoved=true}
+if(!S.startMoved2){if(S.start==="2026-11-30"||S.start==="2026-12-04")S.start="2026-12-10";S.startMoved2=true}
 const save=()=>{try{localStorage.setItem("elog",JSON.stringify(S))}catch(e){}};
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const D=s=>new Date(s+"T00:00");const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1228,7 +1274,7 @@ const CODING_PHASES = [
   {id:'s6', title:'Stage 6 — Systems and advanced CS', when:'Months 23–36', goal:'C, Go, OS, networking, architecture, concurrency, distributed systems.'},
   {id:'s7', title:'Stage 7 — Advanced and specialisation', when:'Years 4–5', goal:'Architecture, reliability, security, performance, open source.'},
 ];
-const STORE_KEYS = ['fast-days','vigil-day','evangelism-days','debt-target-v2','income-log','save-rate','checklist-state','sleep-log','acc-name','acc-week-checked','client-pipeline','app-log','book-log','cs-book-log','milestone-state','leet-log','code-log','theory-log','leet-hours','laptop-target','coding-phase','agency-skills','habit-state','loan-log','apt-target','apt-log','body-log','french-log','french-level','masters-info','masters-deadlines'];
+const STORE_KEYS = ['fast-days','vigil-day','evangelism-days','debt-target-v2','income-log','save-rate','checklist-state','sleep-log','acc-name','acc-week-checked','client-pipeline','app-log','book-log','cs-book-log','milestone-state','leet-log','code-log','theory-log','leet-hours','laptop-target','coding-phase','agency-skills','habit-state','loan-log','apt-target','apt-log','body-log','french-log','french-notes','outreach-log','outreach-notes','outreach-results','french-level','masters-info','masters-deadlines'];
 
 // ---- Tabs ----
 document.querySelectorAll('#tabs button').forEach(btn=>{
@@ -1271,7 +1317,7 @@ async function setStore(key, value){
 }
 
 // ---- State ----
-let fastDays = []; // 4 fasting days a week, no time bound
+let fastDays = []; // 3 fasting days a week, no time bound
 let vigilDay = 'Friday';
 let evangDays = [];
 let debtTarget = 2500000;
@@ -1279,7 +1325,7 @@ let incomeLog = [];
 let saveRate = 25;
 let checklistState = {};
 let sleepLog = [];
-let accName = '';
+let accName = 'Opeyemi';
 let accWeekChecked = false;
 let clientPipeline = [];
 let appLog = [];
@@ -1299,6 +1345,10 @@ let aptTarget = 0;
 let aptLog = [];
 let bodyLog = [];
 let frenchLog = {};
+let frenchNotes = {};
+let outreachLog = {};
+let outreachNotes = {};
+let outreachResults = {};
 let frenchLevel = 'A1';
 let mastersInfo = {name:'', start:'2027', hours:''};
 let mastersDeadlines = [];
@@ -1307,8 +1357,10 @@ const CHECKLIST_ITEMS = [
   {id:'retainer', text:'Pushed retainer conversion with at least 1 client this week'},
   {id:'python', text:'40h logged this week (coding + SE / CS + LeetCode)'},
   {id:'leetcode', text:'LeetCode done every day'},
+  {id:'french', text:'French lesson done every day'},
+  {id:'outreach', text:'10 new businesses contacted every day, Mon–Sat'},
   {id:'prayer', text:'Prayer & Bible study done every day'},
-  {id:'fasts', text:'4 fasts kept this week'},
+  {id:'fasts', text:'3 fasts kept this week'},
   {id:'training', text:'3 training sessions logged'},
   {id:'reflection', text:'Sunday 10-minute reflection done'},
   {id:'income', text:"This month's income logged in the Money tab"},
@@ -1332,6 +1384,7 @@ const MILESTONE_ITEMS = [
 
 async function loadState(){
   fastDays = await getStore('fast-days', []);
+  if(fastDays.length > 3) fastDays = fastDays.slice(-3);
   vigilDay = await getStore('vigil-day', 'Friday');
   evangDays = await getStore('evangelism-days', []);
   debtTarget = await getStore('debt-target-v2', 2500000);
@@ -1339,7 +1392,7 @@ async function loadState(){
   saveRate = await getStore('save-rate', 25);
   checklistState = await getStore('checklist-state', {});
   sleepLog = await getStore('sleep-log', []);
-  accName = await getStore('acc-name', '');
+  accName = await getStore('acc-name', 'Opeyemi');
   accWeekChecked = await getStore('acc-week-checked', false);
   clientPipeline = await getStore('client-pipeline', []);
   appLog = await getStore('app-log', []);
@@ -1389,6 +1442,10 @@ async function loadState(){
   aptLog = await getStore('apt-log', []);
   bodyLog = await getStore('body-log', []);
   frenchLog = await getStore('french-log', {});
+  frenchNotes = await getStore('french-notes', {});
+  outreachLog = await getStore('outreach-log', {});
+  outreachNotes = await getStore('outreach-notes', {});
+  outreachResults = await getStore('outreach-results', {});
   frenchLevel = await getStore('french-level', 'A1');
   mastersInfo = await getStore('masters-info', {name:'', start:'2027', hours:''});
   mastersDeadlines = await getStore('masters-deadlines', []);
@@ -1434,7 +1491,7 @@ function setupEvangPicker(){
   });
 }
 
-// Fasting: 4 days a week, no fixed hours
+// Fasting: 3 days a week, no fixed hours
 function isFastDay(dayName){
   return fastDays.includes(dayName);
 }
@@ -1449,7 +1506,7 @@ function setupFastPicker(){
       if(fastDays.includes(d)){
         fastDays = fastDays.filter(x=>x!==d);
       } else {
-        if(fastDays.length >= 4) fastDays.shift();
+        if(fastDays.length >= 3) fastDays.shift();
         fastDays.push(d);
       }
       await setStore('fast-days', fastDays);
@@ -1468,10 +1525,10 @@ function renderToday(){
   const fasting = isFastDay(dayName);
   const fastSet = fastDays.length > 0;
   document.getElementById('breakTime').textContent = !fastSet ? 'Not set' : (fasting ? 'Fasting' : 'No fast');
-  document.getElementById('breakSub').textContent = !fastSet ? 'pick your 4 fast days' : (fasting ? 'today is a fast day' : 'eat normally');
+  document.getElementById('breakSub').textContent = !fastSet ? 'pick your 3 fast days' : (fasting ? 'today is a fast day' : 'eat normally');
   document.getElementById('dayType').textContent = evangDays.includes(dayName) ? 'Evangelism day' : 'Study day';
-  document.getElementById('studyHours').textContent = '3h coding + 1h LeetCode';
-  document.getElementById('theoryToday').textContent = '~1h45 · ' + THEORY_ROT[DAYS_SHORT[now.getDay()]];
+  document.getElementById('studyHours').textContent = '3h45 coding + 1h LeetCode';
+  document.getElementById('theoryToday').textContent = '1h · ' + THEORY_ROT[DAYS_SHORT[now.getDay()]];
 
   const ring = document.getElementById('fastRing');
   ring.style.background = fasting ? 'var(--gold)' : 'var(--panel2)';
@@ -1488,7 +1545,7 @@ function renderToday(){
 
 function renderGoals(){
   const now = new Date();
-  const jobDeadline = new Date(2027, 11, 4); // 12 months from Dec 4 2026
+  const jobDeadline = new Date(2027, 11, 10); // 12 months from Dec 10 2026
   const msDay = 1000*60*60*24;
   const jobDays = Math.ceil((jobDeadline - now)/msDay);
   document.getElementById('jobTargetDate').textContent = jobDeadline.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
@@ -1535,6 +1592,7 @@ document.getElementById('addSleepBtn').addEventListener('click', async ()=>{
 function renderAccountability(){
   document.getElementById('accName').value = accName;
   document.getElementById('accNameShown').textContent = accName || 'your accountability partner';
+  document.getElementById('accNameAsk').textContent = accName || 'your partner';
   document.getElementById('accCheckWeek').checked = accWeekChecked;
   document.getElementById('accLabelWeek').className = accWeekChecked ? 'done' : '';
 }
@@ -1550,6 +1608,78 @@ document.getElementById('accCheckWeek').addEventListener('change', async (e)=>{
   await setStore('acc-week-checked', accWeekChecked);
   renderAccountability();
 });
+
+// ---- Daily report for the accountability partner ----
+function buildDailyReport(){
+  const now = new Date();
+  const key = iso(now);
+  const isSun = now.getDay() === 0;
+  const mark = ok => ok ? '✅' : '❌';
+  const code = Number(codeLog[key]||0), theory = Number(theoryLog[key]||0), lc = Number(leetHoursLog[key]||0);
+  const probs = Number(leetLog[key]||0);
+  const outN = Number(outreachLog[key]||0);
+  const rs = id => Number((outreachResults[id] || {})[key]||0);
+  const weekStudy = sumLast(codeLog,7) + sumLast(theoryLog,7) + sumLast(leetHoursLog,7);
+  const weekOut = sumLast(outreachLog,7);
+  const latestSleep = sleepLog.length ? sleepLog[sleepLog.length-1] : null;
+  const fastToday = isFastDay(DAYS[now.getDay()]);
+  const w = document.getElementById('accWin').value.trim() || '—';
+  const m = document.getElementById('accMiss').value.trim() || '—';
+  const f = document.getElementById('accFix').value.trim() || '—';
+  const who = accName || 'my accountability partner';
+  const dateTxt = now.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+  const lines = [
+    'Daily report for ' + who + ' — ' + dateTxt,
+    '',
+    'STUDY TODAY: ' + fmtH(code + theory + lc),
+    '- Coding ' + fmtH(code) + ' / 3.75h',
+    '- SE / CS / Maths ' + fmtH(theory) + ' / 1h',
+    '- LeetCode ' + fmtH(lc) + ' / 1h (' + probs + ' problems)',
+    '',
+    'OUTREACH: ' + (isSun
+      ? 'Sunday, day off' + (outN ? ' (' + outN + ' sent anyway)' : '')
+      : outN + ' / ' + OUTREACH_TARGET + ' new contacts · ' + rs('follow') + ' follow-ups · ' + rs('reply') + ' replies · ' + rs('call') + ' calls booked · ' + rs('proposal') + ' proposals · ' + rs('closed') + ' closed'),
+    '',
+    'HABITS:',
+    mark(habitDone('prayer', key)) + ' Prayer & Bible study',
+    mark(habitDone('audio', key)) + ' 3 Bible audio teachings',
+    mark(habitDone('french', key)) + ' French lesson (' + Number(frenchLog[key]||0) + ' min)',
+    mark(habitDone('coding', key)) + ' Coding target',
+    mark(habitDone('leetcode', key)) + ' LeetCode',
+    mark(habitDone('secsmaths', key) || theory >= 1) + ' SE / CS / Maths (1h)',
+    isSun ? '– Outreach: day off' : mark(habitDone('outreach', key)) + ' Outreach target',
+    fastToday ? mark(habitDone('fast', key)) + ' Fast kept' : '– No fast today',
+    '',
+    'SLEEP (last logged): ' + (latestSleep ? latestSleep.date + ' — ' + latestSleep.hours + 'h' : 'not logged'),
+    'LAST 7 DAYS: study ' + fmtH(weekStudy) + ' / 40h · outreach ' + weekOut + ' new contacts',
+    '',
+    'WIN: ' + w,
+    'MISS: ' + m,
+    "TOMORROW'S FIX: " + f,
+    '',
+    'Please question anything I missed.'
+  ];
+  return lines.join('\n');
+}
+async function copyReport(){
+  const ta = document.getElementById('reportText');
+  const st = document.getElementById('reportStatus');
+  if(!ta.value.trim()){ st.textContent = 'Build the report first.'; return; }
+  try{
+    await navigator.clipboard.writeText(ta.value);
+    st.textContent = 'Copied — paste it into WhatsApp.';
+  }catch(e){
+    ta.focus();
+    ta.select();
+    try{ document.execCommand('copy'); st.textContent = 'Copied — paste it into WhatsApp.'; }
+    catch(e2){ st.textContent = 'Could not copy automatically — the text is selected, copy it by hand.'; }
+  }
+}
+document.getElementById('buildReportBtn').addEventListener('click', async ()=>{
+  document.getElementById('reportText').value = buildDailyReport();
+  await copyReport();
+});
+document.getElementById('copyReportBtn').addEventListener('click', copyReport);
 
 // ---- Client pipeline ----
 function renderPipeline(){
@@ -1785,7 +1915,7 @@ function renderWeekly(){
     const tr = document.createElement('tr');
     if(d === todayName) tr.classList.add('today-col');
     const rot = THEORY_ROT[DAYS_SHORT[DAYS.indexOf(d)]];
-    const study = '3h coding + 1h LeetCode + ~1h45 ' + rot + (isSunday ? ' + 10min review' : '');
+    const study = '3h45 coding + 1h LeetCode + 1h ' + rot + ' + French lesson' + (isSunday ? ' + 10min review' : ' + 10 outreaches');
     let ministry = isSunday ? 'Church / rest + prayer &amp; Bible study' : 'Prayer &amp; Bible study, 3 Bible audio teachings';
     if(isEvang) ministry += ' + Evangelism';
     if(isVigil) ministry += ' + Vigil';
@@ -1873,16 +2003,18 @@ const MONO = `style="font-family:'IBM Plex Mono',monospace;"`;
 const HABITS = [
   {id:'prayer', text:'Prayer & Bible study', short:'Prayer'},
   {id:'audio', text:'3 Bible audio teachings', short:'Audio x3'},
-  {id:'coding', text:'3h coding', short:'3h code', auto:true},
+  {id:'coding', text:'3h45 coding', short:'3h45 code', auto:true},
   {id:'leetcode', text:'LeetCode', short:'LeetCode', auto:true},
-  {id:'secsmaths', text:'SE / CS / Maths block', short:'SE/CS/Maths'},
-  {id:'french', text:'French 10 min', short:'French', auto:true},
+  {id:'secsmaths', text:'SE / CS / Maths (1h)', short:'SE/CS/Maths'},
+  {id:'french', text:'French lesson (10+ min)', short:'French', auto:true},
+  {id:'outreach', text:'10 new business outreaches (Mon–Sat)', short:'Outreach', auto:true, notSunday:true},
   {id:'fast', text:'Fast kept', short:'Fast', fastOnly:true},
 ];
 function habitDone(id, key){
-  if(id === 'coding') return Number(codeLog[key]||0) >= 3;
+  if(id === 'coding') return Number(codeLog[key]||0) >= 3.75;
   if(id === 'leetcode') return Number(leetLog[key]||0) >= 1;
   if(id === 'french') return Number(frenchLog[key]||0) >= 10;
+  if(id === 'outreach') return Number(outreachLog[key]||0) >= OUTREACH_TARGET;
   return !!(habitState[key] && habitState[key][id]);
 }
 function renderHabits(){
@@ -1894,7 +2026,8 @@ function renderHabits(){
     const li = document.createElement('li');
     const done = habitDone(h.id, todayKey);
     const disabled = !!h.auto || (h.fastOnly && !todayFast);
-    const note = h.auto ? ' <span style="color:var(--text-dimmer);font-size:12px;">(from the log below)</span>' : ((h.fastOnly && !todayFast) ? ' <span style="color:var(--text-dimmer);font-size:12px;">(no fast today)</span>' : '');
+    const sundayOff = h.notSunday && new Date().getDay() === 0;
+    const note = sundayOff ? ' <span style="color:var(--text-dimmer);font-size:12px;">(Sunday — day off)</span>' : h.auto ? ' <span style="color:var(--text-dimmer);font-size:12px;">(from the log below)</span>' : ((h.fastOnly && !todayFast) ? ' <span style="color:var(--text-dimmer);font-size:12px;">(no fast today)</span>' : '');
     li.innerHTML = `<input type="checkbox" id="hab-${h.id}" ${done ? 'checked' : ''} ${disabled ? 'disabled' : ''}><label for="hab-${h.id}" class="${done ? 'done' : ''}">${h.text}${note}</label>`;
     ul.appendChild(li);
     if(!disabled){
@@ -1918,7 +2051,7 @@ function renderHabits(){
       const d = new Date(k + 'T00:00:00');
       const cls = k===todayKey ? 'today-col' : '';
       const done = habitDone(h.id, k);
-      if(h.fastOnly && !isFastDay(DAYS[d.getDay()]) && !done){
+      if(((h.fastOnly && !isFastDay(DAYS[d.getDay()])) || (h.notSunday && d.getDay() === 0)) && !done){
         return `<td class="${cls}" style="color:var(--text-dimmer);">–</td>`;
       }
       applicable++;
@@ -1935,9 +2068,9 @@ function renderHabits(){
 function renderCode(){
   const key = iso(new Date());
   const today = Number(codeLog[key]||0);
-  document.getElementById('codeToday').textContent = fmtH(today) + ' / 3h';
-  document.getElementById('codeWeek').textContent = fmtH(sumLast(codeLog,7)) + ' / 21h';
-  document.getElementById('codeBars').innerHTML = progressBar('Today', fmtH(today) + ' / 3h', (today/3)*100);
+  document.getElementById('codeToday').textContent = fmtH(today) + ' / 3h45';
+  document.getElementById('codeWeek').textContent = fmtH(sumLast(codeLog,7)) + ' / 26h';
+  document.getElementById('codeBars').innerHTML = progressBar('Today', fmtH(today) + ' / 3h45', (today/3.75)*100);
   const logEl = document.getElementById('codeLogList');
   logEl.innerHTML = '';
   lastDays(7).forEach(k=>{
@@ -1977,8 +2110,8 @@ function renderStudyWeek(){
   const lc = sumLast(leetHoursLog,7);
   const total = code + theory + lc;
   document.getElementById('theoryTodayLog').textContent = fmtH(Number(theoryLog[key]||0));
-  document.getElementById('codeWk').textContent = fmtH(code) + ' / 21h';
-  document.getElementById('theoryWeek').textContent = fmtH(theory) + ' / 12h';
+  document.getElementById('codeWk').textContent = fmtH(code) + ' / 26h';
+  document.getElementById('theoryWeek').textContent = fmtH(theory) + ' / 7h';
   document.getElementById('leetWk').textContent = fmtH(lc) + ' / 7h';
   document.getElementById('weekTotal').textContent = fmtH(total) + ' / 40h';
   document.getElementById('weekBars').innerHTML = progressBar('Coding + SE/CS + LeetCode, last 7 days', fmtH(total) + ' / 40h', (total/40)*100);
@@ -2210,6 +2343,116 @@ document.getElementById('addBodyBtn').addEventListener('click', async ()=>{
   renderBody();
 });
 
+// ---- Agency outreach: 10 new businesses a day, Mon–Sat ----
+const OUTREACH_TARGET = 10;
+function outreachStreak(){
+  const cur = new Date();
+  cur.setHours(0,0,0,0);
+  const met = d => Number(outreachLog[iso(d)]||0) >= OUTREACH_TARGET;
+  if(cur.getDay() !== 0 && !met(cur)) cur.setDate(cur.getDate()-1);
+  let n = 0, guard = 0;
+  while(guard++ < 500){
+    if(cur.getDay() === 0){ cur.setDate(cur.getDate()-1); continue; }
+    if(!met(cur)) break;
+    n++;
+    cur.setDate(cur.getDate()-1);
+  }
+  return n;
+}
+const OUTREACH_RES = [
+  ['follow','Follow-ups sent'],['reply','Replies'],['call','Calls booked'],['proposal','Proposals sent'],['closed','Clients closed']
+];
+function renderOutreachResults(){
+  const key = iso(new Date());
+  const row = (label, map) => `<tr><td>${label}</td><td ${MONO}>${Number(map[key]||0)}</td><td ${MONO}>${sumLast(map,7)}</td><td ${MONO}>${sumLast(map,28)}</td></tr>`;
+  let html = '<thead><tr><th>Result</th><th>Today</th><th>7 days</th><th>28 days</th></tr></thead><tbody>';
+  html += row('New businesses contacted', outreachLog);
+  OUTREACH_RES.forEach(([id,label])=>{ html += row(label, outreachResults[id] || {}); });
+  html += '</tbody>';
+  document.getElementById('outreachResTable').innerHTML = html;
+  const contacted = sumLast(outreachLog,28);
+  const replies = sumLast(outreachResults.reply || {},28);
+  const closed = sumLast(outreachResults.closed || {},28);
+  let msg;
+  if(contacted === 0){
+    msg = 'No outreach logged in the last 28 days yet.';
+  } else {
+    const rate = (replies/contacted)*100;
+    msg = 'Last 28 days: ' + replies + ' replies from ' + contacted + ' new contacts (' + (Math.round(rate*10)/10) + '%), ' + closed + ' closed.';
+    if(contacted >= 100){
+      msg += rate < 2
+        ? ' That reply rate is under 2% — fix the message and who you target before sending more.'
+        : ' Reply rate is at or above 2% — the volume is doing its job; keep the follow-ups going.';
+    } else {
+      msg += ' Wait for about 100 contacts before judging the reply rate.';
+    }
+  }
+  document.getElementById('outreachVerdict').textContent = msg;
+}
+document.getElementById('addOutreachResBtn').addEventListener('click', async ()=>{
+  const type = document.getElementById('outreachResType').value;
+  const n = parseInt(document.getElementById('outreachResCount').value);
+  if(!(n > 0)) return;
+  const key = iso(new Date());
+  outreachResults[type] = outreachResults[type] || {};
+  outreachResults[type][key] = Number(outreachResults[type][key]||0) + n;
+  await setStore('outreach-results', outreachResults);
+  document.getElementById('outreachResCount').value = '';
+  renderOutreachResults();
+});
+function renderOutreach(){
+  renderOutreachResults();
+  const now = new Date();
+  const key = iso(now);
+  const isSun = now.getDay() === 0;
+  const today = Number(outreachLog[key]||0);
+  document.getElementById('outreachToday').textContent = isSun ? 'Sunday — day off' + (today ? ' (' + today + ' logged)' : '') : today + ' / ' + OUTREACH_TARGET;
+  const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  let week = 0;
+  for(let i=0;i<6;i++){ week += Number(outreachLog[iso(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate()+i))]||0); }
+  document.getElementById('outreachWeek').textContent = week + ' / ' + (OUTREACH_TARGET*6);
+  const st = outreachStreak();
+  document.getElementById('outreachStreak').textContent = st + (st === 1 ? ' day' : ' days');
+  document.getElementById('outreachTotal').textContent = Object.values(outreachLog).reduce((a,v)=>a+Number(v),0);
+  document.getElementById('outreachBars').innerHTML = isSun ? '' : progressBar('Today', today + ' / ' + OUTREACH_TARGET, (today/OUTREACH_TARGET)*100);
+  const logEl = document.getElementById('outreachLogList');
+  logEl.innerHTML = '';
+  lastDays(14).forEach(k=>{
+    if(!outreachLog[k]) return;
+    const row = document.createElement('div');
+    row.className = 'log-item';
+    const note = outreachNotes[k] ? ' — ' + String(outreachNotes[k]).replace(/&/g,'&amp;').replace(/</g,'&lt;') : '';
+    row.innerHTML = `<span>${fmtDay(k)}${note}</span><span ${MONO}>${outreachLog[k]} <span ${DEL} data-key="${k}" class="delOutreachBtn">✕</span></span>`;
+    logEl.appendChild(row);
+  });
+  logEl.querySelectorAll('.delOutreachBtn').forEach(b=>{
+    b.addEventListener('click', async (e)=>{
+      delete outreachLog[e.target.dataset.key];
+      delete outreachNotes[e.target.dataset.key];
+      await setStore('outreach-log', outreachLog);
+      await setStore('outreach-notes', outreachNotes);
+      renderOutreach();
+      renderHabits();
+    });
+  });
+}
+document.getElementById('addOutreachBtn').addEventListener('click', async ()=>{
+  const n = parseInt(document.getElementById('outreachCount').value);
+  if(!(n > 0)) return;
+  const key = iso(new Date());
+  outreachLog[key] = Number(outreachLog[key]||0) + n;
+  await setStore('outreach-log', outreachLog);
+  const noteVal = document.getElementById('outreachNote').value.trim();
+  if(noteVal){
+    outreachNotes[key] = outreachNotes[key] ? outreachNotes[key] + '; ' + noteVal : noteVal;
+    await setStore('outreach-notes', outreachNotes);
+  }
+  document.getElementById('outreachNote').value = '';
+  document.getElementById('outreachCount').value = '';
+  renderOutreach();
+  renderHabits();
+});
+
 // ---- Agency skills (December, free time) ----
 const AGENCY_SKILLS = [
   {id:'wp', title:'WordPress',
@@ -2358,13 +2601,16 @@ function renderFrench(){
     if(!frenchLog[k]) return;
     const row = document.createElement('div');
     row.className = 'log-item';
-    row.innerHTML = `<span>${fmtDay(k)}</span><span ${MONO}>${frenchLog[k]} min <span ${DEL} data-key="${k}" class="delFrenchBtn">✕</span></span>`;
+    const note = frenchNotes[k] ? ' — ' + String(frenchNotes[k]).replace(/&/g,'&amp;').replace(/</g,'&lt;') : '';
+    row.innerHTML = `<span>${fmtDay(k)}${note}</span><span ${MONO}>${frenchLog[k]} min <span ${DEL} data-key="${k}" class="delFrenchBtn">✕</span></span>`;
     logEl.appendChild(row);
   });
   logEl.querySelectorAll('.delFrenchBtn').forEach(b=>{
     b.addEventListener('click', async (e)=>{
       delete frenchLog[e.target.dataset.key];
+      delete frenchNotes[e.target.dataset.key];
       await setStore('french-log', frenchLog);
+      await setStore('french-notes', frenchNotes);
       renderFrench();
       renderHabits();
     });
@@ -2376,6 +2622,12 @@ document.getElementById('addFrenchBtn').addEventListener('click', async ()=>{
   const key = iso(new Date());
   frenchLog[key] = Number(frenchLog[key]||0) + n;
   await setStore('french-log', frenchLog);
+  const noteVal = document.getElementById('frenchNote').value.trim();
+  if(noteVal){
+    frenchNotes[key] = frenchNotes[key] ? frenchNotes[key] + '; ' + noteVal : noteVal;
+    await setStore('french-notes', frenchNotes);
+  }
+  document.getElementById('frenchNote').value = '';
   document.getElementById('frenchMin').value = '';
   renderFrench();
   renderHabits();
@@ -2454,6 +2706,7 @@ function renderAll(){
   renderLeet();
   renderBody();
   renderFrench();
+  renderOutreach();
   renderMasters();
   renderCodingRoadmap();
   renderAgencySkills();
@@ -2461,7 +2714,7 @@ function renderAll(){
 
 // ---- 2-year countdown ----
 function updateCountdown(){
-  const end = new Date(2028, 11, 4, 0, 0, 0); // Dec 4, 2028
+  const end = new Date(2028, 11, 10, 0, 0, 0); // Dec 10, 2028
   const now = new Date();
   const diff = end - now;
   if(diff <= 0){
@@ -2487,7 +2740,7 @@ function updateCountdown(){
   fillMastersInputs();
   setupEvangPicker();
   renderAll();
-  setInterval(()=>{ renderToday(); renderHabits(); renderCode(); renderStudyWeek(); renderLeet(); renderFrench(); renderMasters(); renderCodingRoadmap(); }, 60000);
+  setInterval(()=>{ renderToday(); renderHabits(); renderCode(); renderStudyWeek(); renderLeet(); renderFrench(); renderOutreach(); renderMasters(); renderCodingRoadmap(); }, 60000);
   updateCountdown();
   setInterval(updateCountdown, 1000);
 })();
