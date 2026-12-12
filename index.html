@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Rule — Dec 10, 2026 → Dec 10, 2028</title>
+<title>The Rule — Dec 12, 2026 → Dec 12, 2028</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -272,7 +272,7 @@
 <div class="wrap">
 
   <header class="top">
-    <span class="eyebrow">The Rule &nbsp;·&nbsp; Dec 10, 2026 → Dec 10, 2028</span>
+    <span class="eyebrow">The Rule &nbsp;·&nbsp; Dec 12, 2026 → Dec 12, 2028</span>
     <h1 class="title">Ministry, money, and the work — in one place.</h1>
     <div class="subtitle">Not a document you'll rebuild for the sixth time. A dashboard you check.</div>
     <div class="cdown-row" id="cdownRow">
@@ -280,7 +280,7 @@
       <div class="cdown-unit"><span class="cdown-n" id="cd-h">—</span><span class="cdown-u">Hrs</span></div>
       <div class="cdown-unit"><span class="cdown-n" id="cd-m">—</span><span class="cdown-u">Min</span></div>
       <div class="cdown-unit"><span class="cdown-n" id="cd-s">—</span><span class="cdown-u">Sec</span></div>
-      <div class="cdown-label">until Dec 10, 2028</div>
+      <div class="cdown-label">until Dec 12, 2028</div>
     </div>
   </header>
 
@@ -440,6 +440,25 @@
       <div class="week-table-wrap" style="margin-top:12px;"><table class="week-table" id="outreachResTable" style="min-width:0;"></table></div>
       <div id="outreachVerdict" style="margin-top:10px;font-size:13px;color:var(--text-dim);line-height:1.55;"></div>
       <div class="log-list" id="outreachLogList"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Eating</h2>
+      <div class="desc">Learning to eat appropriately: no soda, and no large meals. "Appropriately" means enough, not minimal — a normal-sized meal every time. Tick both habits in Daily habits each day.</div>
+      <div class="facts">
+        <div class="fact-row"><span class="k">No-soda streak</span><span class="v" id="eatSodaStreak">—</span></div>
+        <div class="fact-row"><span class="k">Normal-sized-meal days, last 7</span><span class="v" id="eatPortionWeek">—</span></div>
+      </div>
+      <ul style="margin:14px 0 0;padding-left:18px;font-size:13.5px;color:var(--text-dim);line-height:1.75;">
+        <li><b style="color:var(--text);">No soda.</b> Drink water, or unsweetened tea or coffee. If you crave something sweet, have fruit.</li>
+        <li><b style="color:var(--text);">Use a plate.</b> Serve one plate and don't eat from the pot or the packet. Half the plate vegetables, a quarter protein, a quarter starch (rice, yam, swallow, bread).</li>
+        <li><b style="color:var(--text);">No second large helping.</b> If you're still hungry after 15–20 minutes, have a small extra of protein or vegetables.</li>
+        <li><b style="color:var(--text);">Eat slowly.</b> Stop when you're comfortably full, not stuffed.</li>
+        <li><b style="color:var(--text);">Planned meals.</b> Decide your meals ahead so you aren't choosing while very hungry.</li>
+        <li><b style="color:var(--text);">Fast days.</b> Break the fast with a normal-sized meal: protein and vegetables first. Not a feast, and not a tiny one either.</li>
+        <li><b style="color:var(--text);">Slips.</b> Note it, return to the next meal as normal, and don't punish yourself by skipping meals.</li>
+      </ul>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--text-dimmer);line-height:1.55;">If big meals keep happening despite trying, or fast days keep turning into overeating, that is worth raising with a doctor. It's common and it can be helped.</div>
     </div>
 
     <div class="panel">
@@ -762,6 +781,7 @@
           <ul>
             <li>3–5× training/week, 45 min (Push / Pull / Legs / Full body+core split works well)</li>
             <li>Daily walk — doubles as audio-teaching time</li>
+            <li>Eating: no soda, normal-sized meals, no overeating — rules and daily ticks are in the Eating panel on the Today tab</li>
             <li>On fast days, break the fast with protein + veg first</li>
             <li>Lifting is easiest on non-fast days, or after you've eaten on a fast day</li>
             <li>Track bodyweight + one lift number weekly — a steady pace is ~0.5kg/week (~2–3kg/month); much faster costs muscle and the energy you need for work</li>
@@ -1186,9 +1206,9 @@ const PROJ=[["Command-line calculator","E","Python"],["Personal expense tracker"
 const TIER={E:"Learning exercise",I:"Intermediate",P:"Portfolio quality",M:"Major engineering",A:"Advanced systems"};
 const CAREER=["CV v1 written","LinkedIn profile complete","GitHub profile README and pinned repos","3 portfolio projects deployed with READMEs","First technical post published","Mock interview done (AI-free)","Coding assessment practice weekly","First open-source issue read and reproduced","Ready to apply: 3 deployed apps, tests, can explain every design choice"];
 const $=s=>document.querySelector(s);
-let S={start:"2026-12-10",stage:1,done:{},hrs:{},units:{},proj:{},scores:[],reviews:[],journal:[],career:{},apps:[]};
+let S={start:"2026-12-12",stage:1,done:{},hrs:{},units:{},proj:{},scores:[],reviews:[],journal:[],career:{},apps:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem("elog")||"{}"))}catch(e){}
-if(!S.startMoved2){if(S.start==="2026-11-30"||S.start==="2026-12-04")S.start="2026-12-10";S.startMoved2=true}
+if(!S.startMoved3){if(["2026-11-30","2026-12-04","2026-12-10"].includes(S.start))S.start="2026-12-12";S.startMoved3=true}
 const save=()=>{try{localStorage.setItem("elog",JSON.stringify(S))}catch(e){}};
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const D=s=>new Date(s+"T00:00");const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1359,6 +1379,7 @@ const CHECKLIST_ITEMS = [
   {id:'leetcode', text:'LeetCode done every day'},
   {id:'french', text:'French lesson done every day'},
   {id:'outreach', text:'10 new businesses contacted every day, Mon–Sat'},
+  {id:'eating', text:'No soda and normal-sized meals all week'},
   {id:'prayer', text:'Prayer & Bible study done every day'},
   {id:'fasts', text:'3 fasts kept this week'},
   {id:'training', text:'3 training sessions logged'},
@@ -1545,7 +1566,7 @@ function renderToday(){
 
 function renderGoals(){
   const now = new Date();
-  const jobDeadline = new Date(2027, 11, 10); // 12 months from Dec 10 2026
+  const jobDeadline = new Date(2027, 11, 12); // 12 months from Dec 12 2026
   const msDay = 1000*60*60*24;
   const jobDays = Math.ceil((jobDeadline - now)/msDay);
   document.getElementById('jobTargetDate').textContent = jobDeadline.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
@@ -1649,6 +1670,8 @@ function buildDailyReport(){
     mark(habitDone('secsmaths', key) || theory >= 1) + ' SE / CS / Maths (1h)',
     isSun ? '– Outreach: day off' : mark(habitDone('outreach', key)) + ' Outreach target',
     fastToday ? mark(habitDone('fast', key)) + ' Fast kept' : '– No fast today',
+    mark(habitDone('nosoda', key)) + ' No soda',
+    mark(habitDone('portions', key)) + ' Normal-sized meals',
     '',
     'SLEEP (last logged): ' + (latestSleep ? latestSleep.date + ' — ' + latestSleep.hours + 'h' : 'not logged'),
     'LAST 7 DAYS: study ' + fmtH(weekStudy) + ' / 40h · outreach ' + weekOut + ' new contacts',
@@ -2009,6 +2032,8 @@ const HABITS = [
   {id:'french', text:'French lesson (10+ min)', short:'French', auto:true},
   {id:'outreach', text:'10 new business outreaches (Mon–Sat)', short:'Outreach', auto:true, notSunday:true},
   {id:'fast', text:'Fast kept', short:'Fast', fastOnly:true},
+  {id:'nosoda', text:'No soda today', short:'No soda'},
+  {id:'portions', text:'Normal-sized meals — no overeating', short:'Portions'},
 ];
 function habitDone(id, key){
   if(id === 'coding') return Number(codeLog[key]||0) >= 3.75;
@@ -2062,6 +2087,23 @@ function renderHabits(){
   });
   html += '</tbody>';
   document.getElementById('habitGrid').innerHTML = html;
+  renderEating();
+}
+
+// ---- Eating ----
+function sodaStreak(){
+  const cur = new Date();
+  cur.setHours(0,0,0,0);
+  const ok = d => !!(habitState[iso(d)] && habitState[iso(d)].nosoda);
+  if(!ok(cur)) cur.setDate(cur.getDate()-1);
+  let n = 0;
+  while(ok(cur)){ n++; cur.setDate(cur.getDate()-1); }
+  return n;
+}
+function renderEating(){
+  const st = sodaStreak();
+  document.getElementById('eatSodaStreak').textContent = st + (st === 1 ? ' day' : ' days');
+  document.getElementById('eatPortionWeek').textContent = lastDays(7).filter(k=>habitDone('portions',k)).length + ' / 7';
 }
 
 // ---- Coding hours ----
@@ -2714,7 +2756,7 @@ function renderAll(){
 
 // ---- 2-year countdown ----
 function updateCountdown(){
-  const end = new Date(2028, 11, 10, 0, 0, 0); // Dec 10, 2028
+  const end = new Date(2028, 11, 12, 0, 0, 0); // Dec 12, 2028
   const now = new Date();
   const diff = end - now;
   if(diff <= 0){
